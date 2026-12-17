@@ -1,5 +1,8 @@
 import type { Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
+import isObject from '../utils/isObject.ts';
+import isPatterns from '../utils/isPatterns.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
@@ -16,6 +19,25 @@ export type ValuePatternOptions = {
  * are skipped, `value-empty` and `locale-untranslated` report them.
  */
 export const valuePattern: Rule<ValuePatternOptions> = {
+  validate(options) {
+    if (!Array.isArray(options)) return 'options must be an array of entries';
+
+    for (const [index, entry] of options.entries()) {
+      const at = `entry ${index}`;
+      if (!isObject(entry)) return `${at} must be an object`;
+
+      const unknown = findUnknownKey(entry, ['keys', 'pattern']);
+      if (unknown) return `${at} has an unknown option "${unknown}"`;
+
+      if (!isPatterns(entry.keys)) {
+        return `${at}: keys must be a pattern or an array of patterns`;
+      }
+      if (!(entry.pattern instanceof RegExp)) {
+        return `${at}: pattern must be a regular expression`;
+      }
+    }
+  },
+
   check({ source, targets }, options) {
     return [source, ...targets].flatMap(({ locale, messages }) => {
       const issues: RuleIssue[] = [];

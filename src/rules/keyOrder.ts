@@ -1,5 +1,9 @@
 import type { Messages, Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
+import isObject from '../utils/isObject.ts';
+import isPatterns from '../utils/isPatterns.ts';
+import isStringArray from '../utils/isStringArray.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
@@ -31,6 +35,37 @@ export type KeyOrderOptions = KeyOrderGroup[];
  * Fix: sorts the source locale.
  */
 export const keyOrder: Rule<KeyOrderOptions> = {
+  validate(groups) {
+    if (!Array.isArray(groups)) return 'options must be an array of groups';
+
+    for (const [index, group] of groups.entries()) {
+      const at = `group ${index}`;
+      if (!isObject(group)) return `${at} must be an object`;
+
+      const unknown = findUnknownKey(group, [
+        'keys',
+        'names',
+        'type',
+        'suffix',
+      ]);
+      if (unknown) return `${at} has an unknown condition "${unknown}"`;
+
+      const { keys, names, type, suffix } = group;
+      if (keys !== undefined && !isPatterns(keys)) {
+        return `${at}: keys must be a pattern or an array of patterns`;
+      }
+      if (names !== undefined && !isStringArray(names)) {
+        return `${at}: names must be an array of names`;
+      }
+      if (type !== undefined && type !== 'text' && type !== 'object') {
+        return `${at}: type must be "text" or "object"`;
+      }
+      if (suffix !== undefined && typeof suffix !== 'string') {
+        return `${at}: suffix must be a string`;
+      }
+    }
+  },
+
   check({ source }, groups) {
     const issues: RuleIssue[] = [];
     const restIndex = getRestIndex(groups);

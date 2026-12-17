@@ -58,6 +58,8 @@ rules: {
 
 The options of each rule are described on its page in [Rules](/intlint/rules/).
 
+intlint checks the config when it loads it, because Node doesn't check the types of a config file. Unknown options, unknown rules (with a suggestion for typos) and invalid rule options stop intlint with exit code `2` and a message that names the problem.
+
 ## Key patterns
 
 Many rules take patterns to select keys. A key is the dot path to a value, e.g. `app.home.title`. Patterns use a small glob syntax on these paths:

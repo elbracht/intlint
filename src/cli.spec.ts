@@ -60,6 +60,25 @@ describe('cli', () => {
     fs.rmSync(dir, { recursive: true });
   });
 
+  it('should exit with 2 for an unknown rule in the config', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-config-'));
+    fs.writeFileSync(
+      path.join(dir, 'intlint.config.mjs'),
+      "export default { messages: 'messages', sourceLocale: 'en', rules: { 'icu-sytnax': true } };",
+    );
+
+    const { status, stderr } = runCli(
+      '--config',
+      path.join(dir, 'intlint.config.mjs'),
+    );
+
+    expect(status).toBe(2);
+    expect(stderr).toContain(
+      'unknown rule "icu-sytnax", did you mean "icu-syntax"?',
+    );
+    fs.rmSync(dir, { recursive: true });
+  });
+
   it('should exit with 2 if the config file does not exist', () => {
     const { status, stderr } = runCli('--config', 'missing.config.ts');
 

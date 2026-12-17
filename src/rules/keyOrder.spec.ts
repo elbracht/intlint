@@ -120,4 +120,15 @@ describe('keyOrder', () => {
       JSON.stringify(sorted),
     );
   });
+
+  it('should validate the options', () => {
+    expect(keyOrder.validate?.(options)).toBeUndefined();
+    expect(keyOrder.validate?.({})).toBe('options must be an array of groups');
+    expect(keyOrder.validate?.([{ key: '*' }])).toBe(
+      'group 0 has an unknown condition "key"',
+    );
+    expect(keyOrder.validate?.([{}, { type: 'txt' }])).toBe(
+      'group 1: type must be "text" or "object"',
+    );
+  });
 });

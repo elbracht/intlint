@@ -1,6 +1,10 @@
 import type { Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
 import getKeyName from '../utils/getKeyName.ts';
+import isObject from '../utils/isObject.ts';
+import isPatterns from '../utils/isPatterns.ts';
+import isStringArray from '../utils/isStringArray.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
@@ -24,6 +28,30 @@ export type KeySuffixOptions = {
  * always or only if one of their children matches `childKeys`.
  */
 export const keySuffix: Rule<KeySuffixOptions> = {
+  validate(options) {
+    if (!isObject(options)) return 'options must be an object';
+
+    const unknown = findUnknownKey(options, [
+      'keys',
+      'suffixes',
+      'ignore',
+      'childKeys',
+    ]);
+    if (unknown) return `unknown option "${unknown}"`;
+
+    if (!isPatterns(options.keys)) {
+      return 'keys must be a pattern or an array of patterns';
+    }
+    if (!isStringArray(options.suffixes)) {
+      return 'suffixes must be an array of suffixes';
+    }
+    for (const name of ['ignore', 'childKeys']) {
+      if (options[name] !== undefined && !isPatterns(options[name])) {
+        return `${name} must be a pattern or an array of patterns`;
+      }
+    }
+  },
+
   check({ source }, { keys, suffixes, ignore = [], childKeys }) {
     const issues: RuleIssue[] = [];
 

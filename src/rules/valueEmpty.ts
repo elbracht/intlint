@@ -1,5 +1,8 @@
 import type { Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
+import isObject from '../utils/isObject.ts';
+import isStringArray from '../utils/isStringArray.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
@@ -14,6 +17,19 @@ export type ValueEmptyOptions = {
  * `locale-untranslated`.
  */
 export const valueEmpty: Rule<ValueEmptyOptions> = {
+  validate(options) {
+    if (!isObject(options)) {
+      return 'options must be an object, use {} for no exceptions';
+    }
+
+    const unknown = findUnknownKey(options, ['allow']);
+    if (unknown) return `unknown option "${unknown}"`;
+
+    if (options.allow !== undefined && !isStringArray(options.allow)) {
+      return 'allow must be an array of patterns';
+    }
+  },
+
   check({ source }, { allow = [] }) {
     const issues: RuleIssue[] = [];
 
