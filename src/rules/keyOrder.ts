@@ -14,7 +14,7 @@ import walkMessages from '../utils/walkMessages.ts';
 export type KeyOrderGroup = {
   /** Patterns of the keys, e.g. `*` for the first level. */
   keys?: string | string[];
-  /** Key names, sorted in this order instead of alphabetically. */
+  /** Key names, sorted in this order instead of the natural order. */
   names?: string[];
   type?: 'text' | 'object';
   /** Suffix the key name ends with, e.g. `Button` for `saveButton`. */
@@ -24,11 +24,18 @@ export type KeyOrderGroup = {
 /** Groups in the order they come in every object. */
 export type KeyOrderOptions = KeyOrderGroup[];
 
+/** Compares digits as numbers: `step2` comes before `step10`. */
+const NATURAL_ORDER = new Intl.Collator('en', { numeric: true });
+
+/** Breaks ties of the natural order, e.g. `item02` and `item2`. */
+const ALPHABETICAL_ORDER = new Intl.Collator('en');
+
 /**
  * key-order: the keys of the source locale are sorted by groups. Each key
  * belongs to the first group whose conditions it meets. Keys of no group go
  * to the group without conditions (`{}`), or to the end if there is none.
- * Inside a group, keys follow `names` or else the alphabet. Numeric keys like
+ * Inside a group, keys follow `names` or else the natural order, which
+ * compares digits as numbers (`step2` before `step10`). Numeric keys like
  * `404` always come first in ascending order, as JavaScript objects force
  * that. The other locales follow the source locale through `locale-sync`.
  *
@@ -153,7 +160,8 @@ function sortKeys(
         return (
           groupA - groupB ||
           getNameIndex(a, groupA) - getNameIndex(b, groupB) ||
-          a.localeCompare(b, 'en')
+          NATURAL_ORDER.compare(a, b) ||
+          ALPHABETICAL_ORDER.compare(a, b)
         );
       }),
   ];

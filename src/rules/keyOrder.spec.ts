@@ -95,6 +95,30 @@ describe('keyOrder', () => {
     expect(keyOrder.check(context, groups)).toEqual([]);
   });
 
+  it('should sort digits in names as numbers', () => {
+    expect(
+      keyOrder.check(createContext({ step1: '', step2: '', step10: '' }), []),
+    ).toEqual([]);
+    expect(
+      keyOrder.check(createContext({ step1: '', step10: '', step2: '' }), []),
+    ).toEqual([
+      { locale: 'en', key: 'step2', message: 'Should come before "step10"' },
+    ]);
+  });
+
+  it('should sort names that are equal as numbers alphabetically', () => {
+    const context = createContext({ item2: '', item10: '', item02: '' });
+
+    keyOrder.fix?.(context, []);
+
+    expect(Object.keys(context.source.messages)).toEqual([
+      'item02',
+      'item2',
+      'item10',
+    ]);
+    expect(keyOrder.check(context, [])).toEqual([]);
+  });
+
   it('should throw for more than one group without conditions', () => {
     expect(() => keyOrder.check(createContext({}), [{}, {}])).toThrow(
       'only one group may be without conditions',
