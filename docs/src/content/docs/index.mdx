@@ -1,0 +1,40 @@
+---
+title: intlint
+description: Zero-dependency linter for ICU message files.
+template: splash
+hero:
+  tagline: Catch broken placeholders, missing translations and messy keys in your ICU message files before they ship.
+  actions:
+    - text: Get started
+      link: /intlint/getting-started/
+      icon: right-arrow
+    - text: Browse the rules
+      link: /intlint/rules/
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```sh
+npm install --save-dev intlint
+npx intlint
+```
+
+<CardGrid>
+  <Card title="ICU aware" icon="seti:json">
+    Its own ICU parser checks syntax, placeholders, tags and select cases in
+    every locale, exactly like your i18n library reads them.
+  </Card>
+  <Card title="Locales in sync" icon="random">
+    Every locale has the keys of the source locale, in the same order. `--fix`
+    adds missing keys and removes stale ones.
+  </Card>
+  <Card title="Your key conventions" icon="list-format">
+    Enforce the order, names, suffixes and value types of your keys with a few
+    lines of config.
+  </Card>
+  <Card title="Zero dependencies" icon="rocket">
+    Only Node.js built-ins. Nothing else ends up in your `node_modules`.
+  </Card>
+</CardGrid>
