@@ -2,13 +2,13 @@ import type { Rule, RuleIssue } from '../types.ts';
 
 import findUnknownKey from '../utils/findUnknownKey.ts';
 import isObject from '../utils/isObject.ts';
-import isStringArray from '../utils/isStringArray.ts';
+import isPatterns from '../utils/isPatterns.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
 export type ValueEmptyOptions = {
   /** Patterns of the keys that may be empty, e.g. decorative `**.imageAlt`. */
-  allow?: string[];
+  allow?: string | string[];
 };
 
 /**
@@ -25,8 +25,8 @@ export const valueEmpty: Rule<ValueEmptyOptions> = {
     const unknown = findUnknownKey(options, ['allow']);
     if (unknown) return `unknown option "${unknown}"`;
 
-    if (options.allow !== undefined && !isStringArray(options.allow)) {
-      return 'allow must be an array of patterns';
+    if (options.allow !== undefined && !isPatterns(options.allow)) {
+      return 'allow must be a pattern or an array of patterns';
     }
   },
 
