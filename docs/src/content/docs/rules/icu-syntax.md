@@ -70,7 +70,7 @@ Plural and selectordinal cases must be one of the [CLDR categories](https://cldr
 intlint follows the ICU syntax of the [formatjs](https://formatjs.github.io/docs/core-concepts/icu-syntax) parser that next-intl and react-intl use:
 
 - **Quoting:** an apostrophe before `{`, `}`, `<`, `>` (and `#` inside a plural) starts quoted text up to the next apostrophe: `'{name}'` is the text `{name}`. `''` is one apostrophe. Any other apostrophe, as in `Don't`, is text.
-- **Tags:** `<` followed by a letter starts a tag. `a < b` is text. Self-closing tags like `<br/>` are text.
+- **Tags:** `<` followed by a letter starts a tag. `a < b` is text. Self-closing tags like `<br/>` or `<br />` are text. Whitespace after a tag name is allowed: `<bold >…</bold >`.
 - **`#`:** stands for the number only directly inside a plural case.
 - **Styles** of `number`, `date` and `time` like `percent` or `::currency/EUR` are not validated.
 

@@ -269,6 +269,17 @@ describe('parseMessage', () => {
       });
     });
 
+    it('should allow whitespace after tag names', () => {
+      expect(parseMessage('<b >Hi</b>')).toEqual(parseMessage('<b>Hi</b>'));
+      expect(parseMessage('<b>Hi</b\t>')).toEqual(parseMessage('<b>Hi</b>'));
+    });
+
+    it('should treat self-closing tags with whitespace as text', () => {
+      expect(parseMessage('Line<br />break')).toEqual({
+        nodes: [{ type: 'literal', value: 'Line<br/>break' }],
+      });
+    });
+
     it.each([
       ['<bold>Hello', 'unclosed tag <bold> at column 1'],
       ['<bold>a</i>', 'closing tag </i> does not match <bold> at column 8'],

@@ -206,7 +206,10 @@ function readQuoted(state: State): string {
   return value;
 }
 
-/** Parses `<name>…</name>`. `<name/>` is text, like in formatjs. */
+/**
+ * Parses `<name>…</name>`. `<name/>` is text, like in formatjs. Whitespace
+ * after the tag names is allowed: `<name >…</name >`, `<name />`.
+ */
 function parseTag(
   state: State,
   depth: number,
@@ -216,6 +219,7 @@ function parseTag(
   const start = state.index;
   const name = readWhile(message, start + 1, TAG_NAME);
   state.index = start + 1 + name.length;
+  skipWhitespace(state);
 
   if (message.startsWith('/>', state.index)) {
     state.index += 2;
@@ -244,6 +248,7 @@ function parseTag(
     );
   }
 
+  skipWhitespace(state);
   if (message[state.index] !== '>') {
     throw new ParseError(`invalid tag </${closeName}`, closeStart);
   }
