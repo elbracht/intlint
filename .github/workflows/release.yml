@@ -4,10 +4,13 @@ on:
   push:
     branches: [main]
 
+# release-please uses a GitHub App token instead of GITHUB_TOKEN, so CI also
+# runs on its release PRs. Setup: create a GitHub App with read and write
+# access to contents, issues and pull requests, install it on this repo, then
+# add its client ID as the variable RELEASE_APP_CLIENT_ID and a private key as
+# the secret RELEASE_APP_PRIVATE_KEY.
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release-please:
@@ -16,8 +19,18 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
       - uses: googleapis/release-please-action@v5
         id: release
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
   publish:
     name: Publish to npm
