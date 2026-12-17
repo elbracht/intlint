@@ -69,6 +69,20 @@ describe('localeSync', () => {
     );
   });
 
+  it('should leave nothing to report or fix after a fix', () => {
+    const context = createContext(source, {
+      app: { extra: 'Extra', roles: 'Rollen' },
+      common: { save: 'Speichern' },
+    });
+
+    localeSync.fix?.(context, true);
+    const fixed = JSON.stringify(context.targets[0].messages);
+    localeSync.fix?.(context, true);
+
+    expect(localeSync.check(context, true)).toEqual([]);
+    expect(JSON.stringify(context.targets[0].messages)).toBe(fixed);
+  });
+
   it('should rebuild the other locales from the source on fix', () => {
     const context = createContext(source, {
       app: { extra: 'Extra', roles: 'Rollen', title: 'Titel' },

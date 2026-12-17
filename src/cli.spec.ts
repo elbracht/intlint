@@ -79,6 +79,26 @@ describe('cli', () => {
     fs.rmSync(dir, { recursive: true });
   });
 
+  it('should exit with 2 and name the file for invalid JSON', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-json-'));
+    const file = path.join(dir, 'messages', 'en.json');
+    fs.mkdirSync(path.dirname(file));
+    fs.writeFileSync(file, '{ "title": ');
+    fs.writeFileSync(
+      path.join(dir, 'intlint.config.mjs'),
+      "export default { messages: 'messages', sourceLocale: 'en', rules: {} };",
+    );
+
+    const { status, stderr } = runCli(
+      '--config',
+      path.join(dir, 'intlint.config.mjs'),
+    );
+
+    expect(status).toBe(2);
+    expect(stderr).toContain(`${file}: `);
+    fs.rmSync(dir, { recursive: true });
+  });
+
   it('should exit with 2 if the config file does not exist', () => {
     const { status, stderr } = runCli('--config', 'missing.config.ts');
 
