@@ -35,13 +35,6 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Guides',
-          items: [
-            { label: 'GitHub Actions', slug: 'guides/github-actions' },
-            { label: 'next-intl', slug: 'guides/next-intl' },
-          ],
-        },
-        {
           label: 'Rules',
           items: [
             { label: 'Overview', slug: 'rules' },

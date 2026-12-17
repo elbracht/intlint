@@ -66,5 +66,3 @@ After `locale-sync` has added a missing key, it is empty. `locale-untranslated` 
 ## Next steps
 
 - Add the [key rules](/intlint/rules/) to enforce your naming conventions.
-- Run intlint in CI with [GitHub Actions](/intlint/guides/github-actions/).
-- Using next-intl? See the [next-intl guide](/intlint/guides/next-intl/).
