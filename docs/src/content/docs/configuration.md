@@ -58,6 +58,8 @@ rules: {
 
 The options of each rule are described on its page in [Rules](/intlint/rules/).
 
+intlint checks the config when it loads it, because Node doesn't check the types of a config file. Unknown options, unknown rules (with a suggestion for typos) and invalid rule options stop intlint with exit code `2` and a message that names the problem.
+
 ## Key patterns
 
 Many rules take patterns to select keys. A key is the dot path to a value, e.g. `app.home.title`. Patterns use a small glob syntax on these paths:
@@ -84,4 +86,4 @@ keys: ['common.*', '**.errors'];
 
 With `--fix`, the fixes of all enabled rules run before the checks, in this order: [`key-order`](/intlint/rules/key-order/) first, then [`locale-sync`](/intlint/rules/locale-sync/). So the source locale is sorted first, and the other locales are rebuilt in that order.
 
-Fixed files are written as JSON with two-space indentation and a final newline, and only if their content changed.
+`--fix` writes every messages file in one format: JSON with two-space indentation, characters like `é` instead of escapes like `é`, and a final newline. This also formats files no fix changed, so all files look the same. Files already in this format are not touched.

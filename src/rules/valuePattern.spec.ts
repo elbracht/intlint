@@ -45,4 +45,14 @@ describe('valuePattern', () => {
 
     expect(valuePattern.check(context, options)).toEqual([]);
   });
+
+  it('should validate the options', () => {
+    expect(valuePattern.validate?.(options)).toBeUndefined();
+    expect(valuePattern.validate?.([{ keys: '*', pattern: ' - Acme' }])).toBe(
+      'entry 0: pattern must be a regular expression',
+    );
+    expect(
+      valuePattern.validate?.([{ keys: '*', pattern: /x/, flags: 'g' }]),
+    ).toBe('entry 0 has an unknown option "flags"');
+  });
 });

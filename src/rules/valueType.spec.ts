@@ -29,4 +29,14 @@ describe('valueType', () => {
       { locale: 'en', key: 'app.book', message: 'Must be an object' },
     ]);
   });
+
+  it('should validate the options', () => {
+    expect(valueType.validate?.(options)).toBeUndefined();
+    expect(valueType.validate?.([{ keys: '*' }])).toBe(
+      'entry 0: type must be "text" or "object"',
+    );
+    expect(valueType.validate?.([{ keys: 1, type: 'text' }])).toBe(
+      'entry 0: keys must be a pattern or an array of patterns',
+    );
+  });
 });

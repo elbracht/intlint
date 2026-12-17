@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
 import getKeyName from '../utils/getKeyName.ts';
+import isObject from '../utils/isObject.ts';
 import matchGlob from '../utils/matchGlob.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
@@ -27,6 +29,27 @@ export type KeyPathOptions = Record<string, KeyPathSource>;
  * directory counts as empty, so every matching key is reported.
  */
 export const keyPath: Rule<KeyPathOptions> = {
+  validate(options) {
+    if (!isObject(options)) {
+      return 'options must be an object of key patterns to paths';
+    }
+
+    for (const [pattern, pathSource] of Object.entries(options)) {
+      const at = `"${pattern}"`;
+      if (!isObject(pathSource)) return `${at} must be an object with a path`;
+
+      const unknown = findUnknownKey(pathSource, ['path', 'case']);
+      if (unknown) return `${at} has an unknown option "${unknown}"`;
+
+      if (typeof pathSource.path !== 'string') {
+        return `${at}: path must be a string`;
+      }
+      if (pathSource.case !== undefined && pathSource.case !== 'camel') {
+        return `${at}: case must be "camel"`;
+      }
+    }
+  },
+
   check({ source, rootDir }, options) {
     const issues: RuleIssue[] = [];
     const sources = Object.entries(options).map(

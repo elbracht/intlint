@@ -19,4 +19,14 @@ describe('keyAllowed', () => {
       },
     ]);
   });
+
+  it('should validate the options', () => {
+    expect(keyAllowed.validate?.({ '*': ['common', 'app'] })).toBeUndefined();
+    expect(keyAllowed.validate?.(true)).toBe(
+      'options must be an object of key patterns to names',
+    );
+    expect(keyAllowed.validate?.({ '*': 'common' })).toBe(
+      '"*" must be an array of names',
+    );
+  });
 });

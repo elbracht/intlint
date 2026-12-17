@@ -41,6 +41,12 @@ export type Issue = RuleIssue & {
  * changes the catalogs so that `check` finds no more problems.
  */
 export type Rule<Options> = {
+  /**
+   * Checks the options from the config and returns the first problem, e.g.
+   * `keys must be a pattern or an array of patterns`. Rules without
+   * `validate` take no options and are enabled with `true`.
+   */
+  validate?: (options: unknown) => string | undefined;
   check: (context: RuleContext, options: Options) => RuleIssue[];
   fix?: (context: RuleContext, options: Options) => void;
 };

@@ -35,7 +35,7 @@ docs/                 # documentation site, one page per rule in src/content/doc
 
 - Node ≥ 22.18, ESM only, `.ts` import extensions. `type` over `interface`.
 - Specs sit next to their source (`*.spec.ts`), Vitest globals are enabled.
-- A new rule needs: the rule file with a doc comment, a spec, an entry in `rules/index.ts`, an exported options type in `src/index.ts`, a case in the playground, and a docs page.
+- A new rule needs: the rule file with a doc comment, a spec, an entry in `rules/index.ts`, an exported options type in `src/index.ts`, a case in the playground, and a docs page. A rule with options also needs `validate`, which checks them at runtime; rules without `validate` only accept `true`.
 - Paths in the config are relative to the config file.
 - Commits and PR titles follow Conventional Commits (commitlint). release-please derives versions and the changelog from them: `feat` → minor, `fix` → patch, `!` → breaking.
 - Everything in this repo is written in English.

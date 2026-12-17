@@ -22,4 +22,14 @@ describe('valueEmpty', () => {
       { locale: 'en', key: 'app.description', message: 'Empty text' },
     ]);
   });
+
+  it('should validate the options', () => {
+    expect(valueEmpty.validate?.(options)).toBeUndefined();
+    expect(valueEmpty.validate?.(true)).toBe(
+      'options must be an object, use {} for no exceptions',
+    );
+    expect(valueEmpty.validate?.({ allow: '**.alt' })).toBe(
+      'allow must be an array of patterns',
+    );
+  });
 });

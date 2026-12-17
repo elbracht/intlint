@@ -3,6 +3,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Config } from '../types.ts';
 
+import validateConfig from './validateConfig.ts';
+
 export const CONFIG_FILES = [
   'intlint.config.mts',
   'intlint.config.ts',
@@ -35,20 +37,23 @@ export default async function loadConfig(
     throw new Error(`Config file not found: ${file}`);
   }
 
-  const module: { default?: Config } = await importConfig(file);
+  const module: { default?: unknown } = await importConfig(file);
 
-  if (!module.default || typeof module.default !== 'object') {
+  if (module.default === undefined) {
     throw new Error(`${file} must export the config as default export`);
   }
 
-  return { config: module.default, rootDir: path.dirname(file) };
+  const config = module.default;
+  validateConfig(config, file);
+
+  return { config, rootDir: path.dirname(file) };
 }
 
 /**
  * Imports the config file. In CommonJS projects, Node loads `.ts` and `.js`
  * files as CommonJS, so `import` fails there. The error explains the fix.
  */
-async function importConfig(file: string): Promise<{ default?: Config }> {
+async function importConfig(file: string): Promise<{ default?: unknown }> {
   try {
     return await import(pathToFileURL(file).href);
   } catch (error) {

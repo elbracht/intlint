@@ -41,6 +41,30 @@ describe('loadCatalogs', () => {
     expect(targets.map(({ locale }) => locale)).toEqual(['de', 'fr']);
   });
 
+  it('should throw if the messages directory does not exist', () => {
+    expect(() =>
+      loadCatalogs(rootDir, { ...config, messages: 'missing' }),
+    ).toThrow(`Messages directory not found: ${path.join(rootDir, 'missing')}`);
+  });
+
+  it('should skip folders that are named like a messages file', () => {
+    writeMessages('en.json', { title: 'Title' });
+    fs.mkdirSync(path.join(rootDir, 'messages', 'de.json'));
+
+    expect(loadCatalogs(rootDir, config).targets).toEqual([]);
+  });
+
+  it('should read files that start with a byte order mark', () => {
+    fs.writeFileSync(
+      path.join(rootDir, 'messages', 'en.json'),
+      '\uFEFF{ "title": "Title" }',
+    );
+
+    expect(loadCatalogs(rootDir, config).source.messages).toEqual({
+      title: 'Title',
+    });
+  });
+
   it('should throw if the source locale has no file', () => {
     writeMessages('de.json', {});
 
@@ -54,6 +78,14 @@ describe('loadCatalogs', () => {
 
     expect(() => loadCatalogs(rootDir, config)).toThrow(
       `${path.join(rootDir, 'messages', 'en.json')}: `,
+    );
+  });
+
+  it('should throw on keys that contain a dot', () => {
+    writeMessages('en.json', { app: { 'home.title': 'Home' } });
+
+    expect(() => loadCatalogs(rootDir, config)).toThrow(
+      'app.home.title must not contain ".", nest the keys instead',
     );
   });
 

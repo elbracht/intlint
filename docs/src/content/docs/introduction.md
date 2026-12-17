@@ -33,7 +33,7 @@ Rules come in four groups. You enable only the ones you want.
 
 ## Which files it reads
 
-intlint works with the format that libraries like [next-intl](https://next-intl.dev), [react-intl](https://formatjs.github.io/docs/react-intl/) or [use-intl](https://next-intl.dev/docs/environments/core-library) read: one JSON file per locale, named after the locale, with nested objects and ICU messages as texts.
+intlint works with the format that libraries like [next-intl](https://next-intl.dev) or [use-intl](https://next-intl.dev/docs/environments/core-library) read: one JSON file per locale, named after the locale, with nested objects and ICU messages as texts. Keys must not contain dots, since dots separate the levels of a key path. Flat files with keys like `"app.home.title"` are not supported.
 
 ```txt
 messages/

@@ -1,5 +1,9 @@
 import type { Messages, Rule, RuleIssue } from '../types.ts';
 
+import findUnknownKey from '../utils/findUnknownKey.ts';
+import isObject from '../utils/isObject.ts';
+import isPatterns from '../utils/isPatterns.ts';
+import isStringArray from '../utils/isStringArray.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
@@ -24,12 +28,44 @@ export type KeyOrderOptions = KeyOrderGroup[];
  * key-order: the keys of the source locale are sorted by groups. Each key
  * belongs to the first group whose conditions it meets. Keys of no group go
  * to the group without conditions (`{}`), or to the end if there is none.
- * Inside a group, keys follow `names` or else the alphabet. The other locales
- * follow the source locale through `locale-sync`.
+ * Inside a group, keys follow `names` or else the alphabet. Numeric keys like
+ * `404` always come first in ascending order, as JavaScript objects force
+ * that. The other locales follow the source locale through `locale-sync`.
  *
  * Fix: sorts the source locale.
  */
 export const keyOrder: Rule<KeyOrderOptions> = {
+  validate(groups) {
+    if (!Array.isArray(groups)) return 'options must be an array of groups';
+
+    for (const [index, group] of groups.entries()) {
+      const at = `group ${index}`;
+      if (!isObject(group)) return `${at} must be an object`;
+
+      const unknown = findUnknownKey(group, [
+        'keys',
+        'names',
+        'type',
+        'suffix',
+      ]);
+      if (unknown) return `${at} has an unknown condition "${unknown}"`;
+
+      const { keys, names, type, suffix } = group;
+      if (keys !== undefined && !isPatterns(keys)) {
+        return `${at}: keys must be a pattern or an array of patterns`;
+      }
+      if (names !== undefined && !isStringArray(names)) {
+        return `${at}: names must be an array of names`;
+      }
+      if (type !== undefined && type !== 'text' && type !== 'object') {
+        return `${at}: type must be "text" or "object"`;
+      }
+      if (suffix !== undefined && typeof suffix !== 'string') {
+        return `${at}: suffix must be a string`;
+      }
+    }
+  },
+
   check({ source }, groups) {
     const issues: RuleIssue[] = [];
     const restIndex = getRestIndex(groups);
@@ -103,16 +139,33 @@ function sortKeys(
   const getNameIndex = (name: string, groupIndex: number): number =>
     groups[groupIndex]?.names?.indexOf(name) ?? -1;
 
-  return Object.keys(messages).sort((a, b) => {
-    const groupA = getGroupIndex(a);
-    const groupB = getGroupIndex(b);
+  const names = Object.keys(messages);
+  const indexNames = names.filter(isIndexName);
 
-    return (
-      groupA - groupB ||
-      getNameIndex(a, groupA) - getNameIndex(b, groupB) ||
-      a.localeCompare(b, 'en')
-    );
-  });
+  return [
+    ...indexNames,
+    ...names
+      .filter((name) => !isIndexName(name))
+      .sort((a, b) => {
+        const groupA = getGroupIndex(a);
+        const groupB = getGroupIndex(b);
+
+        return (
+          groupA - groupB ||
+          getNameIndex(a, groupA) - getNameIndex(b, groupB) ||
+          a.localeCompare(b, 'en')
+        );
+      }),
+  ];
+}
+
+/**
+ * Checks if a name is an array index like `2` or `404`. JavaScript objects
+ * always put these first in ascending order, so `Object.keys` already
+ * returns them sorted and no other order can be written to a file.
+ */
+function isIndexName(name: string): boolean {
+  return /^(0|[1-9]\d*)$/.test(name) && Number(name) < 2 ** 32 - 1;
 }
 
 function matchGroup(

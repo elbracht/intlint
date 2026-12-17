@@ -84,4 +84,14 @@ describe('keySuffix', () => {
 
     expect(keySuffix.check(context, options)).toEqual([]);
   });
+
+  it('should validate the options', () => {
+    expect(keySuffix.validate?.(options)).toBeUndefined();
+    expect(keySuffix.validate?.({ keys: '**' })).toBe(
+      'suffixes must be an array of suffixes',
+    );
+    expect(keySuffix.validate?.({ ...options, ignored: [] })).toBe(
+      'unknown option "ignored"',
+    );
+  });
 });

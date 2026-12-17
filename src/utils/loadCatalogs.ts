@@ -12,12 +12,19 @@ export default function loadCatalogs(
 ): { source: Catalog; targets: Catalog[] } {
   const directory = path.join(rootDir, config.messages);
 
+  if (!fs.statSync(directory, { throwIfNoEntry: false })?.isDirectory()) {
+    throw new Error(`Messages directory not found: ${directory}`);
+  }
+
   const catalogs = fs
     .readdirSync(directory)
     .filter((file) => file.endsWith('.json'))
     .sort()
-    .map((file): Catalog => {
-      const filePath = path.join(directory, file);
+    .map((file) => path.join(directory, file))
+    // Skips folders named like `x.json`, follows symlinks to files.
+    .filter((filePath) => fs.statSync(filePath).isFile())
+    .map((filePath): Catalog => {
+      const file = path.basename(filePath);
       const messages = parseJson(filePath);
       assertMessages(messages, filePath);
       return { locale: path.basename(file, '.json'), file: filePath, messages };
@@ -37,9 +44,10 @@ export default function loadCatalogs(
   };
 }
 
+/** Parses a JSON file. A UTF-8 byte order mark, as some editors write it, is skipped. */
 function parseJson(file: string): unknown {
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf-8'));
+    return JSON.parse(fs.readFileSync(file, 'utf-8').replace(/^\uFEFF/, ''));
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
     throw new Error(`${file}: ${error.message}`, { cause: error });
@@ -61,6 +69,14 @@ function assertMessages(
 
   for (const [name, entry] of Object.entries(value)) {
     const entryKey = key ? `${key}.${name}` : name;
+
+    // Dots separate nested keys, a dot inside a name would be ambiguous.
+    if (name.includes('.')) {
+      throw new Error(
+        `${file}: ${entryKey} must not contain ".", nest the keys instead`,
+      );
+    }
+
     if (typeof entry !== 'string') {
       assertMessages(entry, file, entryKey);
     }

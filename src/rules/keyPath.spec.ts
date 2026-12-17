@@ -101,4 +101,14 @@ describe('keyPath', () => {
       keyPath.check(context, { 'emails.*': { path: 'emails/*/*.tsx' } }),
     ).toThrow('key-path: emails/*/*.tsx must contain exactly one *');
   });
+
+  it('should validate the options', () => {
+    expect(keyPath.validate?.(options)).toBeUndefined();
+    expect(keyPath.validate?.({ 'a.*': 'src/*/' })).toBe(
+      '"a.*" must be an object with a path',
+    );
+    expect(
+      keyPath.validate?.({ 'a.*': { path: 'src/*/', case: 'kebab' } }),
+    ).toBe('"a.*": case must be "camel"');
+  });
 });
