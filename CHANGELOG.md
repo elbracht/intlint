@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.0](https://github.com/elbracht/intlint/compare/v0.2.0...v0.3.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **locale-sync:** locale-sync reports other locales whose indentation, line endings or final newline differ from the source locale. --fix only writes files a fix changed, in the format of the source locale.
+* **key-order:** keys with digits are sorted as numbers, so files sorted alphabetically before may be reported, e.g. step10 before step2.
+
+### Features
+
+* **key-order:** sort keys in natural order ([940d3b8](https://github.com/elbracht/intlint/commit/940d3b82c04dc49940c4e601a23d521439b7a15c))
+* **key-path:** add pascal, kebab and snake case ([dbb924a](https://github.com/elbracht/intlint/commit/dbb924a830203e619e5462aa174a90f403d63050))
+* **key-path:** add pascal, kebab and snake case ([010b935](https://github.com/elbracht/intlint/commit/010b9358a8660a8418e11a31cb2be9e33723e57c))
+* **locale-sync:** keep other locales in the format of the source locale ([349817b](https://github.com/elbracht/intlint/commit/349817b373fde5d859de941b795c56d5960d3d8a))
+* **value-empty:** accept a single pattern in allow ([10ca350](https://github.com/elbracht/intlint/commit/10ca350ca97b2fdaf27559bc5dba6ef93c009c4f))
+* **value-empty:** accept a single pattern in allow ([1832f0d](https://github.com/elbracht/intlint/commit/1832f0d9d1f45fbd043afab8a8e406e1ebdbcfda))
+
 ## [0.2.0](https://github.com/elbracht/intlint/compare/v0.1.0...v0.2.0) (2026-12-17)
 
 
