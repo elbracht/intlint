@@ -1,0 +1,6 @@
+dist/
+coverage/
+docs/dist/
+docs/.astro/
+package-lock.json
+CHANGELOG.md

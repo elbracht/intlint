@@ -1,0 +1,79 @@
+{
+  "name": "intlint",
+  "version": "0.0.0",
+  "description": "Zero-dependency linter for ICU message files: key structure, values, ICU syntax and locale sync.",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "icu",
+    "messageformat",
+    "translations",
+    "lint",
+    "linter",
+    "next-intl",
+    "cli"
+  ],
+  "homepage": "https://elbracht.github.io/intlint/",
+  "bugs": {
+    "url": "https://github.com/elbracht/intlint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elbracht/intlint.git"
+  },
+  "license": "MIT",
+  "author": "Alexander Elbracht",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "intlint": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --check",
+    "format:fix": "prettier . --write",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "playground": "npm run build && node dist/cli.mjs --config playground/intlint.config.ts",
+    "playground:fix": "npm run build && node dist/cli.mjs --config playground/intlint.config.ts --fix",
+    "playground:reset": "git checkout -- playground/messages",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
