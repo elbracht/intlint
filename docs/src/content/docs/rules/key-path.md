@@ -73,12 +73,25 @@ Not every folder needs a key. A component without texts is fine.
 
 An object that maps a [key pattern](/intlint/configuration/#key-patterns) to where the names come from.
 
-| Property | Type      | Description                                                                                                                                               |
-| -------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`   | `string`  | Glob relative to the config file with **exactly one** `*` for the key name. A trailing `/` matches folders, otherwise files. `**` matches any subfolders. |
-| `case`   | `'camel'` | Converts names to camelCase before comparing: `SignIn` and `sign-in` both become `signIn`.                                                                |
+| Property | Type                                        | Description                                                                                                                                               |
+| -------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `path`   | `string`                                    | Glob relative to the config file with **exactly one** `*` for the key name. A trailing `/` matches folders, otherwise files. `**` matches any subfolders. |
+| `case`   | `'camel' \| 'pascal' \| 'kebab' \| 'snake'` | Converts names to this case before comparing, see below. Without it, keys must match the names exactly.                                                   |
 
 A `path` whose base directory doesn't exist matches nothing, so every key of the pattern is reported.
+
+### Cases
+
+`case` lets keys follow a different naming convention than your files, for example camelCase keys for kebab-case route folders:
+
+| `case`   | `sign-in/`, `SignIn/` or `sign_in.tsx` become |
+| -------- | --------------------------------------------- |
+| `camel`  | `signIn`                                      |
+| `pascal` | `SignIn`                                      |
+| `kebab`  | `sign-in`                                     |
+| `snake`  | `sign_in`                                     |
+
+Names are split into words at `-`, `_`, spaces and where a lowercase letter is followed by an uppercase one. A run of capitals is one word, so `URLButton` becomes `urlButton` in camelCase. Digits stay with the word before them: `step2Form` becomes `step2-form` in kebab-case.
 
 ## Related
 

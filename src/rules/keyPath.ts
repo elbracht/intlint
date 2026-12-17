@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Rule, RuleIssue } from '../types.ts';
+import type { NameCase } from '../utils/changeCase.ts';
 
+import changeCase from '../utils/changeCase.ts';
 import findUnknownKey from '../utils/findUnknownKey.ts';
 import getKeyName from '../utils/getKeyName.ts';
 import isObject from '../utils/isObject.ts';
@@ -11,14 +13,20 @@ import walkMessages from '../utils/walkMessages.ts';
 
 export type KeyPathSource = {
   /**
-   * Glob relative to the root directory with exactly one `*` for the key
-   * name, e.g. `src/emails/*Email.tsx`. A trailing `/` matches folders,
-   * otherwise files. `**` matches subfolders.
+   * Glob relative to the config file with exactly one `*` for the key name,
+   * e.g. `src/emails/*Email.tsx`. A trailing `/` matches folders, otherwise
+   * files. `**` matches subfolders.
    */
   path: string;
-  /** `camel` matches `SignIn` or `sign-in` with the key `signIn`. */
-  case?: 'camel';
+  /**
+   * Case the names are converted to before they are compared with the keys,
+   * e.g. `camel` turns `SignIn` and `sign-in` into `signIn`. Without it, keys
+   * must match the names exactly.
+   */
+  case?: NameCase;
 };
+
+const NAME_CASES: NameCase[] = ['camel', 'pascal', 'kebab', 'snake'];
 
 /** Key pattern → where the names of keys matching it come from. */
 export type KeyPathOptions = Record<string, KeyPathSource>;
@@ -44,8 +52,11 @@ export const keyPath: Rule<KeyPathOptions> = {
       if (typeof pathSource.path !== 'string') {
         return `${at}: path must be a string`;
       }
-      if (pathSource.case !== undefined && pathSource.case !== 'camel') {
-        return `${at}: case must be "camel"`;
+      if (
+        pathSource.case !== undefined &&
+        !NAME_CASES.includes(pathSource.case as NameCase)
+      ) {
+        return `${at}: case must be one of ${NAME_CASES.map((name) => `"${name}"`).join(', ')}`;
       }
     }
   },
@@ -113,17 +124,5 @@ function getNames(
       const captures = matchGlob(segments.join('/'), entryPath, '/');
       return captures ? [captures[0]] : [];
     })
-    .map((name) => (nameCase === 'camel' ? toCamelCase(name) : name));
-}
-
-function toCamelCase(name: string): string {
-  return name
-    .split(/[-_]+/)
-    .filter(Boolean)
-    .map((part, index) =>
-      index === 0
-        ? part.charAt(0).toLowerCase() + part.slice(1)
-        : part.charAt(0).toUpperCase() + part.slice(1),
-    )
-    .join('');
+    .map((name) => (nameCase ? changeCase(name, nameCase) : name));
 }
