@@ -9,3 +9,16 @@
     width: 100%;
   }
 }
+
+/* Teal accent color, matching the logo. */
+:root {
+  --sl-color-accent-low: #0b3330;
+  --sl-color-accent: #14a38f;
+  --sl-color-accent-high: #b3ece2;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #c4efe7;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #0b3d38;
+}

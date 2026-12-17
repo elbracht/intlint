@@ -10,6 +10,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'intlint',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        replacesTitle: true,
+      },
       description:
         'Zero-dependency linter for ICU message files: key structure, values, ICU syntax and locale sync.',
       social: [
