@@ -126,3 +126,38 @@
   color: #f85149;
   font-weight: 700;
 }
+
+/*
+ * Lucide icons (circle-x, circle-check) in front of the "Incorrect" and
+ * "Correct" examples of the rule pages.
+ */
+:root {
+  --intlint-incorrect: #f87171;
+  --intlint-correct: #4ade80;
+}
+
+:root[data-theme='light'] {
+  --intlint-incorrect: #dc2626;
+  --intlint-correct: #16a34a;
+}
+
+.sl-markdown-content :is(h3#incorrect, h3#correct)::before {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.4em;
+  background-color: var(--intlint-icon-color);
+  content: '';
+  vertical-align: -0.1em;
+  mask: var(--intlint-icon) center / contain no-repeat;
+}
+
+.sl-markdown-content h3#incorrect {
+  --intlint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");
+  --intlint-icon-color: var(--intlint-incorrect);
+}
+
+.sl-markdown-content h3#correct {
+  --intlint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
+  --intlint-icon-color: var(--intlint-correct);
+}

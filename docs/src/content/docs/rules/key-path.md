@@ -32,7 +32,7 @@ src/
     SignInEmail.tsx
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -53,7 +53,7 @@ emails.SignIn       error  No match for src/emails/*Email.tsx  key-path
 
 `Sidebar` has no folder. `SignIn` would need `case: 'camel'` to match `signIn`.
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {

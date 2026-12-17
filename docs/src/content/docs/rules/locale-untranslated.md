@@ -27,7 +27,7 @@ An empty translation is worse than a missing one: most libraries don't fall back
 }
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/de.json"
 {
@@ -42,7 +42,7 @@ title  error  Empty, but not in en  locale-untranslated
 
 `imageAlt` is not reported, because it is empty in the source locale too.
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/de.json"
 {
