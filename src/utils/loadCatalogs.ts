@@ -61,6 +61,14 @@ function assertMessages(
 
   for (const [name, entry] of Object.entries(value)) {
     const entryKey = key ? `${key}.${name}` : name;
+
+    // Dots separate nested keys, a dot inside a name would be ambiguous.
+    if (name.includes('.')) {
+      throw new Error(
+        `${file}: ${entryKey} must not contain ".", nest the keys instead`,
+      );
+    }
+
     if (typeof entry !== 'string') {
       assertMessages(entry, file, entryKey);
     }

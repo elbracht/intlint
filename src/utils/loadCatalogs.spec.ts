@@ -57,6 +57,14 @@ describe('loadCatalogs', () => {
     );
   });
 
+  it('should throw on keys that contain a dot', () => {
+    writeMessages('en.json', { app: { 'home.title': 'Home' } });
+
+    expect(() => loadCatalogs(rootDir, config)).toThrow(
+      'app.home.title must not contain ".", nest the keys instead',
+    );
+  });
+
   it('should throw on values that are neither texts nor objects', () => {
     writeMessages('en.json', { app: { count: 1 } });
 
