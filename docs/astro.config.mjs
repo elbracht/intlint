@@ -29,6 +29,7 @@ export default defineConfig({
       },
       lastUpdated: true,
       customCss: ['./src/styles/custom.css'],
+      routeMiddleware: './src/routeData.ts',
       sidebar: [
         {
           label: 'Start here',

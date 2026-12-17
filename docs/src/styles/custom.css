@@ -22,3 +22,82 @@
   --sl-color-accent: #0f766e;
   --sl-color-accent-high: #0b3d38;
 }
+
+/* Terminal with example output in the hero of the start page. */
+.hero > .hero-html {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Hidden while the hero is stacked, so it doesn't push the title down. */
+@media (width < 50rem) {
+  .hero > .hero-html {
+    display: none;
+  }
+}
+
+.terminal {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: #0d1117;
+  box-shadow: var(--sl-shadow-lg);
+  text-align: start;
+}
+
+.terminal-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.terminal-bar span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #ffffff33;
+}
+
+.terminal pre {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: hidden;
+  color: #e6edf3;
+  font-family: var(--__sl-font-mono);
+  /*
+   * Scale the text with the width of the terminal so the longest line (60
+   * characters, about 0.6em each) always fits without a scrollbar.
+   */
+  font-size: min(0.8rem, (100cqi - 2.5rem) / 37);
+  line-height: 1.6;
+}
+
+.terminal .t-prompt {
+  color: #14b8a6;
+}
+
+.terminal .t-file {
+  text-decoration: underline;
+}
+
+.terminal .t-dim {
+  color: #8b949e;
+}
+
+.terminal .t-error {
+  color: #f85149;
+}
+
+.terminal .t-summary {
+  color: #f85149;
+  font-weight: 700;
+}
