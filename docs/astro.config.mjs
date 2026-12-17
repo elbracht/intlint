@@ -23,6 +23,7 @@ export default defineConfig({
         baseUrl: 'https://github.com/elbracht/intlint/edit/main/docs/',
       },
       lastUpdated: true,
+      customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
           label: 'Start here',
