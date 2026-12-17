@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: actions/create-github-app-token@v3
         id: app-token
@@ -47,11 +48,20 @@ jobs:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
           package-manager-cache: false # never cache in release builds
-      - name: Update npm (npm stage needs npm 12 or later)
-        run: npm install --global npm@12
+      - name: Update npm (trusted publishing needs npm 11.5.1 or later)
+        run: npm install --global npm@latest
       - run: npm ci
       - run: npm run build
       - run: npm run test
-      # The trusted publisher on npm only allows staged publishing. A
-      # maintainer approves the staged version on npmjs.com with 2FA.
-      - run: npm stage publish
+      - run: npm publish
+
+  docs:
+    name: Deploy docs
+    needs: [release-please, publish]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/docs.yml
+    with:
+      ref: ${{ needs.release-please.outputs.tag_name }}
