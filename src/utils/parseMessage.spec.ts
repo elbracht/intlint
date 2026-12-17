@@ -90,7 +90,7 @@ describe('parseMessage', () => {
     });
 
     it('should end names at Unicode whitespace and syntax characters', () => {
-      expect(parseMessage('{name }').error).toBe(
+      expect(parseMessage('{name\u00A0}').error).toBe(
         'invalid placeholder name in {name at column 1',
       );
       expect(parseMessage('{a«b}').error).toBe(
