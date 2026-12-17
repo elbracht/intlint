@@ -23,6 +23,31 @@
   --sl-color-accent-high: #0b3d38;
 }
 
+/* Soft teal glow behind the start page, the header lets it shine through. */
+:root {
+  --intlint-glow: hsla(172, 80%, 40%, 0.25);
+}
+
+:root[data-theme='light'] {
+  --intlint-glow: hsla(172, 80%, 45%, 0.18);
+}
+
+[data-has-hero] .page {
+  background:
+    linear-gradient(215deg, var(--intlint-glow), transparent 40%),
+    radial-gradient(var(--intlint-glow), transparent 40%)
+      no-repeat -60vw -40vh / 105vw 200vh,
+    radial-gradient(var(--intlint-glow), transparent 65%) no-repeat 50%
+      calc(100% + 20rem) / 60rem 30rem;
+}
+
+[data-has-hero] header {
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
 /* Terminal with example output in the hero of the start page. */
 .hero > .hero-html {
   width: 100%;
