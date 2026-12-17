@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cli > should report the problems of the playground 1`] = `
+"
+playground/messages/en.json
+  components.Tooltip         error  No match for components/*/                            key-path
+  common                     error  Should come before "components"                       key-order
+  common.close               error  Must be a text                                        value-type
+  app.home.metadata.title    error  Must match / - Playground$/                           value-pattern
+  app.home.description       error  Empty text                                            value-empty
+  app.home.greeting          error  Invalid ICU: unclosed placeholder {name} at column 7  icu-syntax
+  app.home.saveButton        error  Text must not end with the type suffix Button         key-suffix
+  app.home.delete            error  Object needs a type suffix, it contains "title"       key-suffix
+  app.home.errors            error  Should come before "greeting"                         key-order
+  app.home.errors.rateLimit  error  Should come before "fallback"                         key-order
+  app.settings               error  Must be an object                                     value-type
+  misc                       error  Unknown key, allowed are common, app, components      key-allowed
+
+playground/messages/de.json
+  components.Tooltip.label   error  Empty, but not in en                                      locale-untranslated
+  app.home.title             error  Missing placeholder {name}                                icu-args
+  app.home.title             error  Unknown placeholder {nombre}, not in en                   icu-args
+  app.home.items             error  Invalid ICU: missing "other" case in {count} at column 1  icu-syntax
+  app.home.delete.title      error  Missing tag <bold>                                        icu-args
+  app.home.delete.title      error  Unknown tag <fett>, not in en                             icu-args
+  app.home.errors.rateLimit  error  Missing key                                               locale-sync
+  app.home.extra             error  Not defined in en                                         locale-sync
+
+✖ 20 problems (20 errors)
+  5 errors potentially fixable with the \`--fix\` option.
+
+Rule details: https://elbracht.github.io/intlint/rules/<rule>/
+
+"
+`;

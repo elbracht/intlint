@@ -1,0 +1,48 @@
+import type { ValuePatternOptions } from './valuePattern.ts';
+
+import createContext from '../mocks/createContext.ts';
+import { valuePattern } from './valuePattern.ts';
+
+const options: ValuePatternOptions = [
+  { keys: '**.metadata.title', pattern: / - RealmForge$/ },
+];
+
+describe('valuePattern', () => {
+  it('should find no problems if all matching texts match the pattern', () => {
+    const context = createContext(
+      { app: { metadata: { title: 'Home - RealmForge' }, title: 'Home' } },
+      { app: { metadata: { title: 'Start - RealmForge' }, title: 'Start' } },
+    );
+
+    expect(valuePattern.check(context, options)).toEqual([]);
+  });
+
+  it('should report texts that do not match in all locales', () => {
+    const context = createContext(
+      { app: { metadata: { title: 'Home' } } },
+      { app: { metadata: { title: 'Start - Realmforge' } } },
+    );
+
+    expect(valuePattern.check(context, options)).toEqual([
+      {
+        locale: 'en',
+        key: 'app.metadata.title',
+        message: 'Must match / - RealmForge$/',
+      },
+      {
+        locale: 'de',
+        key: 'app.metadata.title',
+        message: 'Must match / - RealmForge$/',
+      },
+    ]);
+  });
+
+  it('should skip empty texts', () => {
+    const context = createContext(
+      { app: { metadata: { title: 'Home - RealmForge' } } },
+      { app: { metadata: { title: '' } } },
+    );
+
+    expect(valuePattern.check(context, options)).toEqual([]);
+  });
+});

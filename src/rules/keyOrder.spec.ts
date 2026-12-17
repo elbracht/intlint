@@ -1,0 +1,99 @@
+import type { KeyOrderOptions } from './keyOrder.ts';
+
+import createContext from '../mocks/createContext.ts';
+import { keyOrder } from './keyOrder.ts';
+
+const options: KeyOrderOptions = [
+  { keys: '*', names: ['common', 'app'] },
+  { keys: '*.**', names: ['title', 'errors'] },
+  {},
+  { type: 'object', suffix: 'Button' },
+  { type: 'object', suffix: 'Section' },
+  { keys: '**.errors.fallback' },
+];
+
+const sorted = {
+  common: { cancel: 'Cancel' },
+  app: {
+    title: 'Title',
+    errors: { a: 'A', z: 'Z', fallback: 'Fallback' },
+    noResults: 'No results',
+    roles: { owner: 'Owner' },
+    saveButton: { label: 'Save' },
+    deleteSection: { title: 'Delete' },
+  },
+};
+
+describe('keyOrder', () => {
+  it('should find no problems in sorted messages', () => {
+    expect(keyOrder.check(createContext(sorted), options)).toEqual([]);
+  });
+
+  it('should report the first unsorted key per object', () => {
+    const context = createContext({
+      app: {
+        deleteSection: { title: 'Delete' },
+        saveButton: { label: 'Save' },
+        errors: { fallback: 'Fallback', a: 'A' },
+        title: 'Title',
+      },
+      common: { cancel: 'Cancel' },
+    });
+
+    expect(keyOrder.check(context, options)).toEqual([
+      { locale: 'en', key: 'common', message: 'Should come before "app"' },
+      {
+        locale: 'en',
+        key: 'app.title',
+        message: 'Should come before "deleteSection"',
+      },
+      {
+        locale: 'en',
+        key: 'app.errors.a',
+        message: 'Should come before "fallback"',
+      },
+    ]);
+  });
+
+  it('should put keys of no group into the group without conditions', () => {
+    const context = createContext({
+      app: { aButton: 'Text', b: 'Text', cButton: { label: 'C' } },
+    });
+
+    expect(keyOrder.check(context, options)).toEqual([]);
+  });
+
+  it('should put keys of no group last without a group for them', () => {
+    const context = createContext({ b: 'B', a: 'A', first: 'First' });
+
+    expect(keyOrder.check(context, [{ names: ['first'] }])).toEqual([
+      { locale: 'en', key: 'first', message: 'Should come before "b"' },
+    ]);
+  });
+
+  it('should throw for more than one group without conditions', () => {
+    expect(() => keyOrder.check(createContext({}), [{}, {}])).toThrow(
+      'only one group may be without conditions',
+    );
+  });
+
+  it('should sort the source locale on fix', () => {
+    const context = createContext({
+      app: {
+        deleteSection: { title: 'Delete' },
+        saveButton: { label: 'Save' },
+        roles: { owner: 'Owner' },
+        noResults: 'No results',
+        errors: { fallback: 'Fallback', z: 'Z', a: 'A' },
+        title: 'Title',
+      },
+      common: { cancel: 'Cancel' },
+    });
+
+    keyOrder.fix?.(context, options);
+
+    expect(JSON.stringify(context.source.messages)).toBe(
+      JSON.stringify(sorted),
+    );
+  });
+});

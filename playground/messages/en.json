@@ -1,0 +1,37 @@
+{
+  "components": {
+    "Button": {
+      "label": "Button"
+    },
+    "Tooltip": {
+      "label": "Tooltip"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": {
+      "label": "Close"
+    }
+  },
+  "app": {
+    "home": {
+      "metadata": {
+        "title": "Home"
+      },
+      "title": "Welcome, {name}",
+      "description": "",
+      "greeting": "Hello {name",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "saveButton": "Save",
+      "delete": {
+        "title": "Delete <bold>{book}</bold>?"
+      },
+      "errors": {
+        "fallback": "Something went wrong",
+        "rateLimit": "Too many requests"
+      }
+    },
+    "settings": "Settings"
+  },
+  "misc": "Not an allowed root key"
+}

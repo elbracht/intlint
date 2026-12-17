@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Catalog, Config, Messages } from '../types.ts';
+
+/**
+ * Reads every `<locale>.json` in the messages directory and splits them into
+ * the source catalog and the catalogs of all other locales.
+ */
+export default function loadCatalogs(
+  rootDir: string,
+  config: Config,
+): { source: Catalog; targets: Catalog[] } {
+  const directory = path.join(rootDir, config.messages);
+
+  const catalogs = fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .map((file): Catalog => {
+      const filePath = path.join(directory, file);
+      const messages = parseJson(filePath);
+      assertMessages(messages, filePath);
+      return { locale: path.basename(file, '.json'), file: filePath, messages };
+    });
+
+  const source = catalogs.find(({ locale }) => locale === config.sourceLocale);
+
+  if (!source) {
+    throw new Error(
+      `No messages file for the source locale ${config.sourceLocale} in ${directory}`,
+    );
+  }
+
+  return {
+    source,
+    targets: catalogs.filter((catalog) => catalog !== source),
+  };
+}
+
+function parseJson(file: string): unknown {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf-8'));
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new Error(`${file}: ${error.message}`, { cause: error });
+  }
+}
+
+function assertMessages(
+  value: unknown,
+  file: string,
+  key = '',
+): asserts value is Messages {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error(
+      key
+        ? `${file}: ${key} must be a text or an object`
+        : `${file}: the root must be an object`,
+    );
+  }
+
+  for (const [name, entry] of Object.entries(value)) {
+    const entryKey = key ? `${key}.${name}` : name;
+    if (typeof entry !== 'string') {
+      assertMessages(entry, file, entryKey);
+    }
+  }
+}

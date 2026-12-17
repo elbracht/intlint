@@ -1,0 +1,37 @@
+{
+  "components": {
+    "Button": {
+      "label": "Button"
+    },
+    "Tooltip": {
+      "label": ""
+    }
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "close": {
+      "label": "Schließen"
+    }
+  },
+  "app": {
+    "home": {
+      "metadata": {
+        "title": "Start - Playground"
+      },
+      "title": "Willkommen, {nombre}",
+      "description": "",
+      "greeting": "Hallo {name}",
+      "items": "{count, plural, one {# Eintrag}}",
+      "saveButton": "Speichern",
+      "delete": {
+        "title": "<fett>{book}</fett> löschen?"
+      },
+      "errors": {
+        "fallback": "Etwas ist schiefgelaufen"
+      },
+      "extra": "Nur auf Deutsch"
+    },
+    "settings": "Einstellungen"
+  },
+  "misc": "Kein erlaubter Schlüssel"
+}
