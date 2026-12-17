@@ -15,4 +15,9 @@ describe('getValue', () => {
     expect(getValue(messages, 'app.page')).toBeUndefined();
     expect(getValue(messages, 'app.book.title.label')).toBeUndefined();
   });
+
+  it('should ignore properties inherited from Object.prototype', () => {
+    expect(getValue(messages, 'constructor')).toBeUndefined();
+    expect(getValue(messages, 'app.toString')).toBeUndefined();
+  });
 });

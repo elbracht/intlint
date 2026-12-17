@@ -8,7 +8,9 @@ export default function getValue(
   let value: string | Messages | undefined = messages;
 
   for (const name of key.split('.')) {
-    if (typeof value !== 'object') return undefined;
+    if (typeof value !== 'object' || !Object.hasOwn(value, name)) {
+      return undefined;
+    }
     value = value[name];
   }
 

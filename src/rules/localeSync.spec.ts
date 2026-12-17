@@ -50,6 +50,25 @@ describe('localeSync', () => {
     ]);
   });
 
+  it('should handle keys named like Object.prototype properties', () => {
+    const context = createContext(
+      { constructor: 'Constructor', toString: 'To string' },
+      { valueOf: 'Wert von' },
+    );
+
+    expect(localeSync.check(context, true)).toEqual([
+      { locale: 'de', key: 'valueOf', message: 'Not defined in en' },
+      { locale: 'de', key: 'constructor', message: 'Missing key' },
+      { locale: 'de', key: 'toString', message: 'Missing key' },
+    ]);
+
+    localeSync.fix?.(context, true);
+
+    expect(JSON.stringify(context.targets[0].messages)).toBe(
+      JSON.stringify({ constructor: '', toString: '' }),
+    );
+  });
+
   it('should rebuild the other locales from the source on fix', () => {
     const context = createContext(source, {
       app: { extra: 'Extra', roles: 'Rollen', title: 'Titel' },

@@ -25,7 +25,7 @@ export const localeSync: Rule<true> = {
           });
 
         for (const name of Object.keys(targetMessages)) {
-          if (!(name in sourceMessages)) {
+          if (!Object.hasOwn(sourceMessages, name)) {
             report(name, `Not defined in ${source.locale}`);
           }
         }
@@ -34,7 +34,7 @@ export const localeSync: Rule<true> = {
           const targetValue = targetMessages[name];
           const key = parentKey ? `${parentKey}.${name}` : name;
 
-          if (targetValue === undefined) {
+          if (!Object.hasOwn(targetMessages, name)) {
             report(name, 'Missing key');
           } else if (typeof sourceValue === 'string') {
             if (typeof targetValue !== 'string') {
@@ -47,11 +47,11 @@ export const localeSync: Rule<true> = {
           }
         }
 
-        const sourceOrder = Object.keys(sourceMessages).filter(
-          (name) => name in targetMessages,
+        const sourceOrder = Object.keys(sourceMessages).filter((name) =>
+          Object.hasOwn(targetMessages, name),
         );
-        const targetOrder = Object.keys(targetMessages).filter(
-          (name) => name in sourceMessages,
+        const targetOrder = Object.keys(targetMessages).filter((name) =>
+          Object.hasOwn(sourceMessages, name),
         );
         const index = sourceOrder.findIndex(
           (name, i) => name !== targetOrder[i],
@@ -84,7 +84,8 @@ function syncMessages(
 ): Messages {
   return Object.fromEntries(
     Object.entries(source).map(([name, sourceValue]) => {
-      const targetValue = target?.[name];
+      const targetValue =
+        target && Object.hasOwn(target, name) ? target[name] : undefined;
 
       if (typeof sourceValue === 'string') {
         return [name, typeof targetValue === 'string' ? targetValue : ''];
