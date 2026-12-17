@@ -16,7 +16,7 @@ Some texts follow a format that is easy to forget in one place or one language: 
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'value-pattern': [
   { keys: 'app.*.metadata.title', pattern: / - Acme$/ },
 ],

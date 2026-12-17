@@ -16,7 +16,7 @@ Your code passes values for the placeholders and renderers for the tags of the s
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'icu-args': true,
 ```
 

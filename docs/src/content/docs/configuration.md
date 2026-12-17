@@ -7,16 +7,20 @@ description: The config file, its options and the key pattern syntax.
 
 intlint looks for the first of these files in the current directory:
 
-- `intlint.config.ts`
 - `intlint.config.mts`
+- `intlint.config.ts`
 - `intlint.config.js`
 - `intlint.config.mjs`
+
+:::note[Why `.mts`?]
+The config uses `import` and `export default`. Node always loads `.mts` files as ES modules. A `.ts` or `.js` config only works if your `package.json` has `"type": "module"`, or has no `type` and Node detects the syntax.
+:::
 
 Use `--config <path>` to load a config from somewhere else. All paths in the config are **relative to the config file**, not to the directory you run intlint in.
 
 The config is the default export. `defineConfig` adds types and autocompletion for every rule and its options:
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 import { defineConfig } from 'intlint';
 
 export default defineConfig({

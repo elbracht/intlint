@@ -16,7 +16,7 @@ The source locale is the contract with your code. A key missing in another local
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'locale-sync': true,
 ```
 

@@ -16,7 +16,7 @@ Your i18n library parses messages at runtime. An unclosed brace or a missing `ot
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'icu-syntax': true,
 ```
 

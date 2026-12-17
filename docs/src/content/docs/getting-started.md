@@ -5,7 +5,7 @@ description: Install intlint, create a config and run it.
 
 ## Requirements
 
-- Node.js **22.18** or later. intlint loads TypeScript configs with Node's built-in type stripping.
+- Node.js **22.18** or later. intlint loads TypeScript configs with Node's built-in type stripping, no extra tooling needed.
 - One JSON file per locale in a single directory, e.g. `messages/en.json` and `messages/de.json`.
 
 ## 1. Install
@@ -16,9 +16,9 @@ npm install --save-dev intlint
 
 ## 2. Create a config
 
-Create `intlint.config.ts` next to your `package.json`:
+Create `intlint.config.mts` next to your `package.json`:
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 import { defineConfig } from 'intlint';
 
 export default defineConfig({

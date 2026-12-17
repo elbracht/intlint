@@ -34,7 +34,7 @@ This config enforces a structure like this:
 - Keys with a fixed meaning (`title`, `label`, …) come first, UI parts with a type suffix (`deleteSection`, `submitButton`) come last.
 - Every page title ends with ` - Acme`.
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 import { defineConfig } from 'intlint';
 
 /** First-level keys, in this order. */

@@ -16,7 +16,7 @@ Some keys only make sense as one type: `common.cancel` is a shared word and shou
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'value-type': [
   { keys: 'common.*', type: 'text' },
   { keys: 'app.*', type: 'object' },

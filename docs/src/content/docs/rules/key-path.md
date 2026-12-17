@@ -16,7 +16,7 @@ If every component has its own namespace, the namespace should disappear with th
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'key-path': {
   'components.*': { path: 'src/components/*/' },
   'emails.*': { path: 'src/emails/*Email.tsx', case: 'camel' },

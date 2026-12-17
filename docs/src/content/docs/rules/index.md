@@ -44,7 +44,7 @@ Rules for the names and the order of your keys. They check the source locale, th
 
 These rules need no options and fit every project:
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 rules: {
   'icu-syntax': true,
   'icu-args': true,

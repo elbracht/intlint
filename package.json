@@ -1,6 +1,6 @@
 {
   "name": "intlint",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency linter for ICU message files: key structure, values, ICU syntax and locale sync.",
   "keywords": [
     "i18n",
@@ -47,8 +47,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "playground": "npm run build && node dist/cli.mjs --config playground/intlint.config.ts",
-    "playground:fix": "npm run build && node dist/cli.mjs --config playground/intlint.config.ts --fix",
+    "playground": "npm run build && node dist/cli.mjs --config playground/intlint.config.mts",
+    "playground:fix": "npm run build && node dist/cli.mjs --config playground/intlint.config.mts --fix",
     "playground:reset": "git checkout -- playground/messages",
     "prepare": "husky"
   },

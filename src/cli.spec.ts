@@ -16,7 +16,7 @@ describe('cli', () => {
   it('should report the problems of the playground', () => {
     const { status, stdout } = runCli(
       '--config',
-      'playground/intlint.config.ts',
+      'playground/intlint.config.mts',
     );
 
     expect(status).toBe(1);

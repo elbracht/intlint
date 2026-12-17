@@ -22,7 +22,7 @@ Requires Node.js 22.18 or later.
 
 ## Usage
 
-Create `intlint.config.ts` in your project root:
+Create `intlint.config.mts` in your project root:
 
 ```ts
 import { defineConfig } from 'intlint';

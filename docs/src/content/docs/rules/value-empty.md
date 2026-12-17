@@ -16,7 +16,7 @@ An empty text in the source locale is almost always a placeholder someone forgot
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'value-empty': { allow: ['**.imageAlt'] },
 ```
 

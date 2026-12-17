@@ -16,7 +16,7 @@ Sorted keys are easy to find and produce small diffs. Alphabetical order alone o
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'key-order': [
   { keys: '*', names: ['common', 'app'] },  // 1. first level: common, then app
   { names: ['title', 'description'] },       // 2. fixed keys, in this order

@@ -16,7 +16,7 @@ The top levels of a messages file are its architecture: namespaces like `common`
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'key-allowed': {
   '*': ['common', 'app', 'components'],
   'app.*.metadata.*': ['title', 'description'],

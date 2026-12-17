@@ -16,7 +16,7 @@ A suffix tells what a group of texts belongs to: `deleteDialog.title` is the tit
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'key-suffix': {
   keys: 'app.**',
   suffixes: ['Button', 'Dialog'],

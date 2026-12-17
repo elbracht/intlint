@@ -16,7 +16,7 @@ An empty translation is worse than a missing one: most libraries don't fall back
 
 ## Examples
 
-```ts title="intlint.config.ts"
+```ts title="intlint.config.mts"
 'locale-untranslated': true,
 ```
 

@@ -11,7 +11,7 @@ intlint [options]
 
 | Option                  | Description                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{ts,mts,js,mjs}` in the current directory. |
+| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{mts,ts,js,mjs}` in the current directory. |
 | `--fix`                 | Fix fixable problems, write the files, then report the remaining problems.                             |
 | `-h`, `--help`          | Show the help.                                                                                         |
 | `-v`, `--version`       | Show the version.                                                                                      |
