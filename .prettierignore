@@ -3,4 +3,6 @@ coverage/
 docs/dist/
 docs/.astro/
 package-lock.json
+# Written by release-please
 CHANGELOG.md
+.release-please-manifest.json
