@@ -57,6 +57,34 @@ describe('formatReport', () => {
     );
   });
 
+  it('should show an empty key as (root) first', () => {
+    const issues: Issue[] = [
+      {
+        rule: 'value-empty',
+        locale: 'en',
+        key: 'app.title',
+        message: 'Empty text',
+        file: '/en.json',
+        fixable: false,
+      },
+      {
+        rule: 'locale-sync',
+        locale: 'en',
+        key: '',
+        message: 'Not formatted like en',
+        file: '/en.json',
+        fixable: true,
+      },
+    ];
+
+    expect(stripVTControlCharacters(formatReport(issues, context))).toContain(
+      [
+        '  (root)     error  Not formatted like en  locale-sync',
+        '  app.title  error  Empty text             value-empty',
+      ].join('\n'),
+    );
+  });
+
   it('should leave out the fixable line if nothing is fixable', () => {
     const issues: Issue[] = [
       {

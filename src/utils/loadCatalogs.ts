@@ -24,10 +24,15 @@ export default function loadCatalogs(
     // Skips folders named like `x.json`, follows symlinks to files.
     .filter((filePath) => fs.statSync(filePath).isFile())
     .map((filePath): Catalog => {
-      const file = path.basename(filePath);
-      const messages = parseJson(filePath);
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const messages = parseJson(content, filePath);
       assertMessages(messages, filePath);
-      return { locale: path.basename(file, '.json'), file: filePath, messages };
+      return {
+        locale: path.basename(filePath, '.json'),
+        file: filePath,
+        messages,
+        content,
+      };
     });
 
   const source = catalogs.find(({ locale }) => locale === config.sourceLocale);
@@ -45,9 +50,9 @@ export default function loadCatalogs(
 }
 
 /** Parses a JSON file. A UTF-8 byte order mark, as some editors write it, is skipped. */
-function parseJson(file: string): unknown {
+function parseJson(content: string, file: string): unknown {
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf-8').replace(/^\uFEFF/, ''));
+    return JSON.parse(content.replace(/^\uFEFF/, ''));
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
     throw new Error(`${file}: ${error.message}`, { cause: error });

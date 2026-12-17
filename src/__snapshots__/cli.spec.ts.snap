@@ -17,6 +17,7 @@ playground/messages/en.json
   misc                       error  Unknown key, allowed are common, app, components      key-allowed
 
 playground/messages/de.json
+  (root)                     error  Not formatted like en, first difference in line 34        locale-sync
   components.Tooltip.label   error  Empty, but not in en                                      locale-untranslated
   app.home.title             error  Missing placeholder {name}                                icu-args
   app.home.title             error  Unknown placeholder {nombre}, not in en                   icu-args
@@ -26,8 +27,8 @@ playground/messages/de.json
   app.home.errors.rateLimit  error  Missing key                                               locale-sync
   app.home.extra             error  Not defined in en                                         locale-sync
 
-✖ 20 problems (20 errors)
-  5 errors potentially fixable with the \`--fix\` option.
+✖ 21 problems (21 errors)
+  6 errors potentially fixable with the \`--fix\` option.
 
 Rule details: https://elbracht.github.io/intlint/rules/<rule>/
 

@@ -86,4 +86,9 @@ keys: ['common.*', '**.errors'];
 
 With `--fix`, the fixes of all enabled rules run before the checks, in this order: [`key-order`](/intlint/rules/key-order/) first, then [`locale-sync`](/intlint/rules/locale-sync/). So the source locale is sorted first, and the other locales are rebuilt in that order.
 
-`--fix` writes every messages file in one format: JSON with two-space indentation, characters like `é` instead of escapes like `é`, and a final newline. This also formats files no fix changed, so all files look the same. Files already in this format are not touched.
+`--fix` only writes files that a fix changed, all other files stay as they are:
+
+- **The source locale keeps its format.** If `key-order` sorts it, it is written with its own indentation, line endings and final newline.
+- **The other locales follow the format of the source locale.** `locale-sync` writes them like the source locale, so all files only differ in their texts.
+
+Texts are written as they are, e.g. `é` instead of an escape like `\u00e9`. intlint writes every object over several lines, so a source locale with objects on one line, like `{ "a": "b" }`, is rewritten over several lines when it is sorted.

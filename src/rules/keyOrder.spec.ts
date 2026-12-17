@@ -119,6 +119,24 @@ describe('keyOrder', () => {
     expect(keyOrder.check(context, [])).toEqual([]);
   });
 
+  it('should write the sorted source in its own format on fix', () => {
+    const context = createContext({ b: 'B', a: 'A' });
+    context.source.content = '{\n\t"b": "B",\n\t"a": "A"\n}';
+
+    keyOrder.fix?.(context, []);
+
+    expect(context.source.content).toBe('{\n\t"a": "A",\n\t"b": "B"\n}');
+  });
+
+  it('should keep the content of a sorted source on fix', () => {
+    const context = createContext({ a: 'A', b: 'B' });
+    context.source.content = '{ "a": "A", "b": "B" }';
+
+    keyOrder.fix?.(context, []);
+
+    expect(context.source.content).toBe('{ "a": "A", "b": "B" }');
+  });
+
   it('should throw for more than one group without conditions', () => {
     expect(() => keyOrder.check(createContext({}), [{}, {}])).toThrow(
       'only one group may be without conditions',

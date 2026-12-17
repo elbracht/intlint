@@ -1,6 +1,8 @@
 import type { Messages, Rule, RuleIssue } from '../types.ts';
 
+import detectFormat from '../utils/detectFormat.ts';
 import findUnknownKey from '../utils/findUnknownKey.ts';
+import formatMessages from '../utils/formatMessages.ts';
 import isObject from '../utils/isObject.ts';
 import isPatterns from '../utils/isPatterns.ts';
 import isStringArray from '../utils/isStringArray.ts';
@@ -99,13 +101,19 @@ export const keyOrder: Rule<KeyOrderOptions> = {
     return issues;
   },
 
-  fix(context, groups) {
-    context.source.messages = sortMessages(
-      context.source.messages,
+  fix({ source }, groups) {
+    const sorted = sortMessages(
+      source.messages,
       '',
       groups,
       getRestIndex(groups),
     );
+
+    // Only a changed order rewrites the file, in its own format.
+    if (JSON.stringify(sorted) !== JSON.stringify(source.messages)) {
+      source.messages = sorted;
+      source.content = formatMessages(sorted, detectFormat(source.content));
+    }
   },
 };
 

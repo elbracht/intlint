@@ -37,6 +37,7 @@ describe('loadCatalogs', () => {
       locale: 'en',
       file: path.join(rootDir, 'messages', 'en.json'),
       messages: { title: 'Title' },
+      content: '{"title":"Title"}',
     });
     expect(targets.map(({ locale }) => locale)).toEqual(['de', 'fr']);
   });

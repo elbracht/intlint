@@ -69,6 +69,52 @@ describe('localeSync', () => {
     );
   });
 
+  describe('format', () => {
+    const withContent = (content: string, messages = { a: 'A', b: 'B' }) => {
+      const context = createContext(messages, messages);
+      context.source.content = content;
+      return context;
+    };
+
+    it('should accept other locales formatted like the source', () => {
+      const context = withContent('{\r\n\t"a": "A",\r\n\t"b": "B"\r\n}');
+      context.targets[0].content = '{\r\n\t"a": "A",\r\n\t"b": "B"\r\n}';
+
+      expect(localeSync.check(context, true)).toEqual([]);
+    });
+
+    it.each([
+      ['indentation', '{\n    "a": "A",\n    "b": "B"\n}\n', 2],
+      ['final newline', '{\n  "a": "A",\n  "b": "B"\n}', 4],
+      ['line endings', '{\r\n  "a": "A",\r\n  "b": "B"\r\n}\r\n', 1],
+    ])('should report a different %s', (_, content, line) => {
+      expect(localeSync.check(withContent(content), true)).toEqual([
+        {
+          locale: 'de',
+          key: '',
+          message: `Not formatted like en, first difference in line ${line}`,
+        },
+      ]);
+    });
+
+    it('should not report missing keys as a format problem', () => {
+      const context = createContext({ a: 'A', b: 'B' }, { a: 'A' });
+
+      expect(localeSync.check(context, true)).toEqual([
+        { locale: 'de', key: 'b', message: 'Missing key' },
+      ]);
+    });
+
+    it('should write other locales in the format of the source on fix', () => {
+      const context = withContent('{\n\t"a": "A",\n\t"b": "B"\n}');
+
+      localeSync.fix?.(context, true);
+
+      expect(context.targets[0].content).toBe('{\n\t"a": "A",\n\t"b": "B"\n}');
+      expect(localeSync.check(context, true)).toEqual([]);
+    });
+  });
+
   it('should leave nothing to report or fix after a fix', () => {
     const context = createContext(source, {
       app: { extra: 'Extra', roles: 'Rollen' },
