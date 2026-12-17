@@ -51,7 +51,7 @@ components.Sidebar  error  No match for src/components/*/      key-path
 emails.SignIn       error  No match for src/emails/*Email.tsx  key-path
 ```
 
-`Sidebar` has no folder. `SignIn` would need `case: 'camel'` to match `signIn`.
+`Sidebar` has no folder. With `case: 'camel'`, `SignInEmail.tsx` becomes `signIn`, so the key must be `signIn`.
 
 ### Correct
 
