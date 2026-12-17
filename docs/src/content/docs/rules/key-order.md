@@ -75,6 +75,10 @@ All given conditions must be met at once. Keys without `names` are sorted alphab
 
 A group without conditions, `{}`, collects all keys that belong to no other group. Its position decides where these keys go. Without a rest group, they go to the end. Only one rest group is allowed.
 
+### Numeric keys
+
+Keys that are whole numbers, like `1`, `2` or `404`, always come first in ascending order: `1`, `2`, `10`. Groups don't apply to them. JavaScript stores these keys in this order in every object, so no other order can be written to a JSON file. Keys like `01` or `1.5` are not whole numbers and are sorted like any other key.
+
 ## Related
 
 - [`locale-sync`](/intlint/rules/locale-sync/) reports and fixes other locales whose order differs from the source locale.

@@ -24,8 +24,9 @@ export type KeyOrderOptions = KeyOrderGroup[];
  * key-order: the keys of the source locale are sorted by groups. Each key
  * belongs to the first group whose conditions it meets. Keys of no group go
  * to the group without conditions (`{}`), or to the end if there is none.
- * Inside a group, keys follow `names` or else the alphabet. The other locales
- * follow the source locale through `locale-sync`.
+ * Inside a group, keys follow `names` or else the alphabet. Numeric keys like
+ * `404` always come first in ascending order, as JavaScript objects force
+ * that. The other locales follow the source locale through `locale-sync`.
  *
  * Fix: sorts the source locale.
  */
@@ -103,16 +104,33 @@ function sortKeys(
   const getNameIndex = (name: string, groupIndex: number): number =>
     groups[groupIndex]?.names?.indexOf(name) ?? -1;
 
-  return Object.keys(messages).sort((a, b) => {
-    const groupA = getGroupIndex(a);
-    const groupB = getGroupIndex(b);
+  const names = Object.keys(messages);
+  const indexNames = names.filter(isIndexName);
 
-    return (
-      groupA - groupB ||
-      getNameIndex(a, groupA) - getNameIndex(b, groupB) ||
-      a.localeCompare(b, 'en')
-    );
-  });
+  return [
+    ...indexNames,
+    ...names
+      .filter((name) => !isIndexName(name))
+      .sort((a, b) => {
+        const groupA = getGroupIndex(a);
+        const groupB = getGroupIndex(b);
+
+        return (
+          groupA - groupB ||
+          getNameIndex(a, groupA) - getNameIndex(b, groupB) ||
+          a.localeCompare(b, 'en')
+        );
+      }),
+  ];
+}
+
+/**
+ * Checks if a name is an array index like `2` or `404`. JavaScript objects
+ * always put these first in ascending order, so `Object.keys` already
+ * returns them sorted and no other order can be written to a file.
+ */
+function isIndexName(name: string): boolean {
+  return /^(0|[1-9]\d*)$/.test(name) && Number(name) < 2 ** 32 - 1;
 }
 
 function matchGroup(

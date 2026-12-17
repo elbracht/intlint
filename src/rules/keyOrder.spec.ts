@@ -71,6 +71,30 @@ describe('keyOrder', () => {
     ]);
   });
 
+  it('should put numeric keys first in ascending order', () => {
+    const messages = JSON.parse(
+      '{"title": "Errors", "10": "Ten", "a": "A", "2": "Two", "02": "Zero two"}',
+    );
+    const context = createContext(messages);
+    const groups: KeyOrderOptions = [{ names: ['title'] }];
+
+    expect(Object.keys(messages)).toEqual(['2', '10', 'title', 'a', '02']);
+    expect(keyOrder.check(context, groups)).toEqual([
+      { locale: 'en', key: '02', message: 'Should come before "a"' },
+    ]);
+
+    keyOrder.fix?.(context, groups);
+
+    expect(Object.keys(context.source.messages)).toEqual([
+      '2',
+      '10',
+      'title',
+      '02',
+      'a',
+    ]);
+    expect(keyOrder.check(context, groups)).toEqual([]);
+  });
+
   it('should throw for more than one group without conditions', () => {
     expect(() => keyOrder.check(createContext({}), [{}, {}])).toThrow(
       'only one group may be without conditions',
