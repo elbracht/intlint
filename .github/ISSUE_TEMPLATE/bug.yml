@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as documented.
+type: Bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The smallest config and messages that show the problem.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The output of `npx intlint`.
+      render: txt
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: intlint 0.1.0, Node.js 24.1.0, macOS
+    validations:
+      required: true
