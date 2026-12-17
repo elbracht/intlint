@@ -28,14 +28,16 @@ export default function formatReport(
 
     if (fileIssues.length === 0) return [];
 
-    const keyWidth = Math.max(...fileIssues.map(({ key }) => key.length));
+    const keyWidth = Math.max(
+      ...fileIssues.map(({ key }) => getKeyLabel(key).length),
+    );
     const messageWidth = Math.max(
       ...fileIssues.map(({ message }) => message.length),
     );
 
     const lines = fileIssues.map(
       ({ key, message, rule }) =>
-        `  ${styleText('dim', key.padEnd(keyWidth))}  ${styleText('red', SEVERITY)}  ${message.padEnd(messageWidth)}  ${styleText('dim', rule)}`,
+        `  ${styleText('dim', getKeyLabel(key).padEnd(keyWidth))}  ${styleText('red', SEVERITY)}  ${message.padEnd(messageWidth)}  ${styleText('dim', rule)}`,
     );
 
     return [
@@ -71,6 +73,11 @@ function getPositions({ source, targets }: RuleContext) {
   }
 
   return (key: string) => positions.get(key) ?? positions.size;
+}
+
+/** Problems of the whole file have an empty key, shown as `(root)`. */
+function getKeyLabel(key: string): string {
+  return key || '(root)';
 }
 
 function pluralize(count: number, word: string): string {

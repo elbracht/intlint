@@ -3,6 +3,8 @@ coverage/
 docs/dist/
 docs/.astro/
 package-lock.json
+# Broken on purpose, so every rule reports something
+playground/messages/
 # Written by release-please
 CHANGELOG.md
 .release-please-manifest.json

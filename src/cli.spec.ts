@@ -39,25 +39,49 @@ describe('cli', () => {
     expect(stdout.trim()).toMatch(/^\d+\.\d+\.\d+/);
   });
 
-  it('should format all messages files on fix', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-fix-'));
-    const file = path.join(dir, 'messages', 'en.json');
-    fs.mkdirSync(path.dirname(file));
-    fs.writeFileSync(file, '{\n    "title": "Caf\\u00e9"\n}');
-    fs.writeFileSync(
-      path.join(dir, 'intlint.config.mjs'),
-      "export default { messages: 'messages', sourceLocale: 'en', rules: { 'icu-syntax': true } };",
-    );
+  describe('fix', () => {
+    const source = '{\n    "title": "Caf\\u00e9"\n}';
+    const target = '{\n  "title": "Titel"\n}\n';
+    let dir: string;
 
-    const { status } = runCli(
-      '--config',
-      path.join(dir, 'intlint.config.mjs'),
-      '--fix',
-    );
+    const setup = (rules: string) => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-fix-'));
+      fs.mkdirSync(path.join(dir, 'messages'));
+      fs.writeFileSync(path.join(dir, 'messages', 'en.json'), source);
+      fs.writeFileSync(path.join(dir, 'messages', 'de.json'), target);
+      fs.writeFileSync(
+        path.join(dir, 'intlint.config.mjs'),
+        `export default { messages: 'messages', sourceLocale: 'en', rules: ${rules} };`,
+      );
+      return (...args: string[]) =>
+        runCli('--config', path.join(dir, 'intlint.config.mjs'), ...args);
+    };
 
-    expect(status).toBe(0);
-    expect(fs.readFileSync(file, 'utf-8')).toBe('{\n  "title": "Café"\n}\n');
-    fs.rmSync(dir, { recursive: true });
+    const read = (file: string) =>
+      fs.readFileSync(path.join(dir, 'messages', file), 'utf-8');
+
+    afterEach(() => {
+      fs.rmSync(dir, { recursive: true });
+    });
+
+    it('should not touch files that no fix changed', () => {
+      const run = setup("{ 'icu-syntax': true }");
+
+      expect(run('--fix').status).toBe(0);
+      expect(read('en.json')).toBe(source);
+      expect(read('de.json')).toBe(target);
+    });
+
+    it('should report and fix other locales not formatted like the source', () => {
+      const run = setup("{ 'locale-sync': true }");
+
+      expect(run().stdout).toContain(
+        'Not formatted like en, first difference in line 2',
+      );
+      expect(run('--fix').status).toBe(0);
+      expect(read('en.json')).toBe(source);
+      expect(read('de.json')).toBe('{\n    "title": "Titel"\n}');
+    });
   });
 
   it('should exit with 2 for an unknown rule in the config', () => {

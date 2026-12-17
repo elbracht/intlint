@@ -9,6 +9,11 @@ export type Catalog = {
   /** Absolute path of the messages file. */
   file: string;
   messages: Messages;
+  /**
+   * Text of the messages file. A fix that changes `messages` also updates it,
+   * `--fix` writes it to files whose text changed.
+   */
+  content: string;
 };
 
 /** Everything a rule gets to check. */

@@ -1,9 +1,9 @@
 ---
 title: locale-sync
-description: Other locales have exactly the keys of the source locale.
+description: Other locales have exactly the keys and the format of the source locale.
 ---
 
-Every other locale has exactly the keys of the source locale, with the same shape (text or object) and in the same order.
+Every other locale has exactly the keys of the source locale, with the same shape (text or object), in the same order and in the same format. The files only differ in their texts.
 
 |             |                                                         |
 | ----------- | ------------------------------------------------------- |
@@ -54,6 +54,20 @@ Other messages are `Must be a text like in en` and `Must be an object like in en
 }
 ```
 
+## Format
+
+The source locale decides the format, the other locales follow it:
+
+- **indentation**: tabs or any number of spaces, taken from the first indented line,
+- **line endings**: `\n` or `\r\n`,
+- **final newline**: whether the file ends with a line break.
+
+```txt
+(root)  error  Not formatted like en, first difference in line 2  locale-sync
+```
+
+The line points to the first place where the file differs from the format of the source locale. Missing or unknown keys are reported on their own and don't count as a format difference.
+
 ## Fix
 
 `--fix` rebuilds every other locale from the source locale:
@@ -61,7 +75,10 @@ Other messages are `Must be a text like in en` and `Must be an object like in en
 - existing texts are kept,
 - missing texts are added as empty strings `""`,
 - keys that are not in the source locale are removed,
-- keys are sorted like in the source locale.
+- keys are sorted like in the source locale,
+- the file is written in the format of the source locale.
+
+The source locale itself is never changed by this rule.
 
 The added empty strings are reported by [`locale-untranslated`](/intlint/rules/locale-untranslated/) until they are translated.
 

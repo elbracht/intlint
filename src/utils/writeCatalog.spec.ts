@@ -16,23 +16,31 @@ describe('writeCatalog', () => {
     fs.rmSync(path.dirname(file), { recursive: true });
   });
 
-  it('should write the messages as formatted JSON with a final newline', () => {
+  it('should write the content of the catalog', () => {
     fs.writeFileSync(file, '{}');
 
-    writeCatalog({ locale: 'en', file, messages: { title: 'Title' } });
+    writeCatalog({
+      locale: 'en',
+      file,
+      messages: {},
+      content: '{\n\t"a": "b"\n}',
+    });
 
-    expect(fs.readFileSync(file, 'utf-8')).toBe('{\n  "title": "Title"\n}\n');
+    expect(fs.readFileSync(file, 'utf-8')).toBe('{\n\t"a": "b"\n}');
   });
 
   it('should not touch the file if the content is unchanged', () => {
-    fs.writeFileSync(file, '{\n  "title": "Title"\n}\n');
-    const before = fs.statSync(file).mtimeMs;
+    fs.writeFileSync(file, '{\n    "title": "Title"\n}');
     const writeSpy = vi.spyOn(fs, 'writeFileSync');
 
-    writeCatalog({ locale: 'en', file, messages: { title: 'Title' } });
+    writeCatalog({
+      locale: 'en',
+      file,
+      messages: { title: 'Title' },
+      content: '{\n    "title": "Title"\n}',
+    });
 
     expect(writeSpy).not.toHaveBeenCalled();
-    expect(fs.statSync(file).mtimeMs).toBe(before);
     writeSpy.mockRestore();
   });
 });

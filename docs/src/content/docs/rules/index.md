@@ -33,10 +33,10 @@ Rules for the names and the order of your keys. They check the source locale, th
 
 ## Locales
 
-| Rule                                                         | Description                                      |
-| ------------------------------------------------------------ | ------------------------------------------------ |
-| [`locale-sync`](/intlint/rules/locale-sync/)                 | Other locales have the keys of the source locale |
-| [`locale-untranslated`](/intlint/rules/locale-untranslated/) | Other locales translate every text               |
+| Rule                                                         | Description                                                     |
+| ------------------------------------------------------------ | --------------------------------------------------------------- |
+| [`locale-sync`](/intlint/rules/locale-sync/)                 | Other locales have the keys and the format of the source locale |
+| [`locale-untranslated`](/intlint/rules/locale-untranslated/) | Other locales translate every text                              |
 
 ## Recommended start
 
