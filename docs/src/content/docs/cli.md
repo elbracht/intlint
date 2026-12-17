@@ -9,12 +9,12 @@ intlint [options]
 
 ## Options
 
-| Option                  | Description                                                                                            |
-| ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{mts,ts,js,mjs}` in the current directory. |
-| `--fix`                 | Fix fixable problems, write the files, then report the remaining problems.                             |
-| `-h`, `--help`          | Show the help.                                                                                         |
-| `-v`, `--version`       | Show the version.                                                                                      |
+| Option                  | Description                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{mts,ts,js,mjs}` in the current directory.                    |
+| `--fix`                 | Fix fixable problems, write all files in one [format](/intlint/configuration/#fixes), then report the remaining problems. |
+| `-h`, `--help`          | Show the help.                                                                                                            |
+| `-v`, `--version`       | Show the version.                                                                                                         |
 
 ## Output
 
