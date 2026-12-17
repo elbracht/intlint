@@ -1,12 +1,21 @@
 name: Docs
 
+# The docs always show the latest release, not main. The release workflow
+# calls this after publishing to npm. Run it manually to redeploy, e.g. after
+# fixing a typo on a branch cut from the latest tag.
 on:
-  push:
-    branches: [main]
-    paths:
-      - docs/**
-      - .github/workflows/docs.yml
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag or branch to deploy
+        type: string
+        required: true
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag or branch to deploy (defaults to the latest tag)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -23,6 +32,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # for git describe
+      - name: Check out the ref to deploy
+        env:
+          REF: ${{ inputs.ref }}
+        run: git checkout "${REF:-$(git describe --tags --abbrev=0)}"
       - uses: withastro/action@v6
         with:
           path: docs
