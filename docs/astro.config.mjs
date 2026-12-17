@@ -10,6 +10,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'intlint',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        replacesTitle: true,
+      },
       description:
         'Zero-dependency linter for ICU message files: key structure, values, ICU syntax and locale sync.',
       social: [
@@ -23,6 +28,8 @@ export default defineConfig({
         baseUrl: 'https://github.com/elbracht/intlint/edit/main/docs/',
       },
       lastUpdated: true,
+      customCss: ['./src/styles/custom.css'],
+      routeMiddleware: './src/routeData.ts',
       sidebar: [
         {
           label: 'Start here',
@@ -34,41 +41,20 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Guides',
-          items: [
-            { label: 'GitHub Actions', slug: 'guides/github-actions' },
-            { label: 'next-intl', slug: 'guides/next-intl' },
-          ],
-        },
-        {
           label: 'Rules',
           items: [
             { label: 'Overview', slug: 'rules' },
-            {
-              label: 'Keys',
-              items: [
-                'rules/key-order',
-                'rules/key-allowed',
-                'rules/key-path',
-                'rules/key-suffix',
-              ],
-            },
-            {
-              label: 'Values',
-              items: [
-                'rules/value-type',
-                'rules/value-empty',
-                'rules/value-pattern',
-              ],
-            },
-            {
-              label: 'ICU',
-              items: ['rules/icu-syntax', 'rules/icu-args'],
-            },
-            {
-              label: 'Locales',
-              items: ['rules/locale-sync', 'rules/locale-untranslated'],
-            },
+            'rules/key-order',
+            'rules/key-allowed',
+            'rules/key-path',
+            'rules/key-suffix',
+            'rules/value-type',
+            'rules/value-empty',
+            'rules/value-pattern',
+            'rules/icu-syntax',
+            'rules/icu-args',
+            'rules/locale-sync',
+            'rules/locale-untranslated',
           ],
         },
       ],

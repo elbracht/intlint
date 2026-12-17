@@ -22,7 +22,7 @@ Some texts follow a format that is easy to forget in one place or one language: 
 ],
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/de.json"
 {
@@ -36,7 +36,7 @@ Some texts follow a format that is easy to forget in one place or one language: 
 app.home.metadata.title  error  Must match / - Acme$/  value-pattern
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/de.json"
 {

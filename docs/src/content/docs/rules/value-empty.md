@@ -20,7 +20,7 @@ An empty text in the source locale is almost always a placeholder someone forgot
 'value-empty': { allow: ['**.imageAlt'] },
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -35,7 +35,7 @@ An empty text in the source locale is almost always a placeholder someone forgot
 app.description  error  Empty text  value-empty
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {

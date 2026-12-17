@@ -33,7 +33,7 @@ export default defineConfig({
 });
 ```
 
-Because the config is code, you can share lists between rules. The [next-intl guide](/intlint/guides/next-intl/) shows a full example.
+Because the config is code, you can share lists between rules.
 
 ## Options
 

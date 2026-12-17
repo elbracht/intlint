@@ -28,7 +28,7 @@ Your code passes values for the placeholders and renderers for the tags of the s
 }
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/de.json"
 {
@@ -47,7 +47,7 @@ step    error  Placeholder {current} must be a text like in en  icu-args
 role    error  Missing case "editor" in {role}                  icu-args
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/de.json"
 {

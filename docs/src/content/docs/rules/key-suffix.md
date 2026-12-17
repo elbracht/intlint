@@ -25,7 +25,7 @@ A suffix tells what a group of texts belongs to: `deleteDialog.title` is the tit
 },
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -43,7 +43,7 @@ app.saveButton  error  Text must not end with the type suffix Button    key-suff
 app.delete      error  Object needs a type suffix, it contains "title"  key-suffix
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {

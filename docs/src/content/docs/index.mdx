@@ -3,18 +3,41 @@ title: intlint
 description: Zero-dependency linter for ICU message files.
 template: splash
 hero:
-  tagline: Catch broken placeholders, missing translations and messy keys in your ICU message files before they ship.
+  title: Lint your translations like your code.
+  tagline: Catches broken placeholders, missing translations and messy keys in your ICU message files, keeps every locale in sync with your source locale and fixes what it can.
+  image:
+    html: |
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <pre><span class="t-prompt">$</span> npx intlint
+
+      <span class="t-file">messages/en.json</span>
+        <span class="t-dim">common    </span>  <span class="t-error">error</span>  Should come before "home"   <span class="t-dim">key-order</span>
+        <span class="t-dim">home.intro</span>  <span class="t-error">error</span>  Empty text                  <span class="t-dim">value-empty</span>
+
+      <span class="t-file">messages/de.json</span>
+        <span class="t-dim">home.title</span>  <span class="t-error">error</span>  Missing placeholder {name}  <span class="t-dim">icu-args</span>
+        <span class="t-dim">home.items</span>  <span class="t-error">error</span>  Missing key                 <span class="t-dim">locale-sync</span>
+        <span class="t-dim">home.extra</span>  <span class="t-error">error</span>  Not defined in en           <span class="t-dim">locale-sync</span>
+
+      <span class="t-summary">✖ 5 problems (5 errors)
+        3 errors potentially fixable with the `--fix` option.</span></pre>
+      </div>
   actions:
     - text: Get started
       link: /intlint/getting-started/
-      icon: right-arrow
+      attrs:
+        data-icon: arrow-right
     - text: Browse the rules
       link: /intlint/rules/
-      icon: open-book
+      attrs:
+        data-icon: book-open
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid } from '@astrojs/starlight/components';
+
+import Card from '../../components/Card.astro';
 
 ```sh
 npm install --save-dev intlint
@@ -22,19 +45,19 @@ npx intlint
 ```
 
 <CardGrid>
-  <Card title="ICU aware" icon="seti:json">
+  <Card title="ICU aware" icon="braces">
     Its own ICU parser checks syntax, placeholders, tags and select cases in
     every locale, exactly like your i18n library reads them.
   </Card>
-  <Card title="Locales in sync" icon="random">
+  <Card title="Locales in sync" icon="languages">
     Every locale has the keys of the source locale, in the same order. `--fix`
     adds missing keys and removes stale ones.
   </Card>
-  <Card title="Your key conventions" icon="list-format">
+  <Card title="Your key conventions" icon="list-tree">
     Enforce the order, names, suffixes and value types of your keys with a few
     lines of config.
   </Card>
-  <Card title="Zero dependencies" icon="rocket">
+  <Card title="Zero dependencies" icon="package-check">
     Only Node.js built-ins. Nothing else ends up in your `node_modules`.
   </Card>
 </CardGrid>

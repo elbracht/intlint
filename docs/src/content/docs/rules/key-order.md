@@ -25,7 +25,7 @@ Sorted keys are easy to find and produce small diffs. Alphabetical order alone o
 ],
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -45,7 +45,7 @@ common     error  Should come before "app"         key-order
 
 Only the first misplaced key of each object is reported. Once it is fixed, the next one shows up, or run `--fix` to sort everything at once.
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {

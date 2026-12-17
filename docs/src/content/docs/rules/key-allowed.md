@@ -23,7 +23,7 @@ The top levels of a messages file are its architecture: namespaces like `common`
 },
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -40,7 +40,7 @@ settings                 error  Unknown key, allowed are common, app, components
 app.home.metadata.titel  error  Unknown key, allowed are title, description       key-allowed
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {

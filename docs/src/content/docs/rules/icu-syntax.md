@@ -20,7 +20,7 @@ Your i18n library parses messages at runtime. An unclosed brace or a missing `ot
 'icu-syntax': true,
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/de.json"
 {
@@ -38,7 +38,7 @@ rank      error  Invalid ICU: unknown plural category "first" in {place} at colu
 intro     error  Invalid ICU: closing tag </b> does not match <bold> at column 17      icu-syntax
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/de.json"
 {

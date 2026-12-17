@@ -1,0 +1,163 @@
+/*
+ * Stretch tables to the full content width. Starlight renders tables as
+ * `display: block` so they scroll horizontally on small screens; we keep that
+ * behavior on narrow viewports and switch to a full-width table above it.
+ */
+@media (min-width: 50rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: table;
+    width: 100%;
+  }
+}
+
+/* Teal accent color, matching the logo. */
+:root {
+  --sl-color-accent-low: #0b3330;
+  --sl-color-accent: #14a38f;
+  --sl-color-accent-high: #b3ece2;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #c4efe7;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #0b3d38;
+}
+
+/* Soft teal glow behind the start page, the header lets it shine through. */
+:root {
+  --intlint-glow: hsla(172, 80%, 40%, 0.25);
+}
+
+:root[data-theme='light'] {
+  --intlint-glow: hsla(172, 80%, 45%, 0.18);
+}
+
+[data-has-hero] .page {
+  background:
+    linear-gradient(215deg, var(--intlint-glow), transparent 40%),
+    radial-gradient(var(--intlint-glow), transparent 40%)
+      no-repeat -60vw -40vh / 105vw 200vh,
+    radial-gradient(var(--intlint-glow), transparent 65%) no-repeat 50%
+      calc(100% + 20rem) / 60rem 30rem;
+}
+
+[data-has-hero] header {
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Terminal with example output in the hero of the start page. */
+.hero > .hero-html {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Hidden while the hero is stacked, so it doesn't push the title down. */
+@media (width < 50rem) {
+  .hero > .hero-html {
+    display: none;
+  }
+}
+
+.terminal {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: #0d1117;
+  box-shadow: var(--sl-shadow-lg);
+  text-align: start;
+}
+
+.terminal-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.terminal-bar span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #ffffff33;
+}
+
+.terminal pre {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: hidden;
+  color: #e6edf3;
+  font-family: var(--__sl-font-mono);
+  /*
+   * Scale the text with the width of the terminal so the longest line (60
+   * characters, about 0.6em each) always fits without a scrollbar.
+   */
+  font-size: min(0.8rem, (100cqi - 2.5rem) / 37);
+  line-height: 1.6;
+}
+
+.terminal .t-prompt {
+  color: #14b8a6;
+}
+
+.terminal .t-file {
+  text-decoration: underline;
+}
+
+.terminal .t-dim {
+  color: #8b949e;
+}
+
+.terminal .t-error {
+  color: #f85149;
+}
+
+.terminal .t-summary {
+  color: #f85149;
+  font-weight: 700;
+}
+
+/*
+ * Lucide icons (circle-x, circle-check) in front of the "Incorrect" and
+ * "Correct" examples of the rule pages.
+ */
+:root {
+  --intlint-incorrect: #f87171;
+  --intlint-correct: #4ade80;
+}
+
+:root[data-theme='light'] {
+  --intlint-incorrect: #dc2626;
+  --intlint-correct: #16a34a;
+}
+
+.sl-markdown-content :is(h3#incorrect, h3#correct)::before {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.4em;
+  background-color: var(--intlint-icon-color);
+  content: '';
+  vertical-align: -0.1em;
+  mask: var(--intlint-icon) center / contain no-repeat;
+}
+
+.sl-markdown-content h3#incorrect {
+  --intlint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");
+  --intlint-icon-color: var(--intlint-incorrect);
+}
+
+.sl-markdown-content h3#correct {
+  --intlint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
+  --intlint-icon-color: var(--intlint-correct);
+}

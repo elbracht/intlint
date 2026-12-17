@@ -24,7 +24,7 @@ Some keys only make sense as one type: `common.cancel` is a shared word and shou
 ],
 ```
 
-### ❌ Incorrect
+### Incorrect
 
 ```json title="messages/en.json"
 {
@@ -42,7 +42,7 @@ common.close  error  Must be a text     value-type
 app.settings  error  Must be an object  value-type
 ```
 
-### ✅ Correct
+### Correct
 
 ```json title="messages/en.json"
 {
