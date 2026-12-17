@@ -43,8 +43,11 @@ const PLURAL_CATEGORIES = ['zero', 'one', 'two', 'few', 'many', 'other'];
 /** Pattern_White_Space of Unicode. */
 const WHITESPACE = /[\t\n\v\f\r \u0085\u200E\u200F\u2028\u2029]/;
 
-/** ASCII characters of Pattern_Syntax, they end names and selectors. */
-const SYNTAX = /[\x21-\x2F\x3A-\x40\x5B-\x5E\x60\x7B-\x7E]/;
+/** Characters that end names and selectors, like in formatjs. */
+const IDENTIFIER_END = /[\p{White_Space}\p{Pattern_Syntax}]/u;
+
+/** A decimal integer with optional sign, used by `offset:` and `=<number>`. */
+const INTEGER = /^[+-]?\d+/;
 
 /** Characters of XML names, allowed in tag names. */
 const TAG_NAME =
@@ -53,8 +56,12 @@ const TAG_NAME =
 const LETTER = /[a-zA-Z]/;
 
 class ParseError extends Error {
+  /** UTF-16 index in the message where the error starts. */
+  index: number;
+
   constructor(message: string, index: number) {
-    super(`${message} at column ${index + 1}`);
+    super(message);
+    this.index = index;
   }
 }
 
@@ -65,14 +72,16 @@ class ParseError extends Error {
  *
  * @example
  * parseMessage('Hello <bold>{name}</bold>'); // { nodes: [literal, tag] }
- * parseMessage('Hello {name'); // { error: 'unclosed placeholder at column 7' }
+ * parseMessage('Hello {name'); // { error: 'unclosed placeholder {name} at column 7' }
  */
 export default function parseMessage(message: string): ParseResult {
   try {
     return { nodes: parseNodes({ message, index: 0 }, 0, false) };
   } catch (error) {
     if (!(error instanceof ParseError)) throw error;
-    return { error: error.message };
+    // Columns count characters, so an emoji is one column like in formatjs.
+    const column = [...message.slice(0, error.index)].length + 1;
+    return { error: `${error.message} at column ${column}` };
   }
 }
 
@@ -335,7 +344,7 @@ function parseArgument(state: State, depth: number): MessageNode {
     state.index += 'offset:'.length;
     skipWhitespace(state);
 
-    const digits = /^-?\d+/.exec(message.slice(state.index))?.[0];
+    const digits = INTEGER.exec(message.slice(state.index))?.[0];
     if (!digits) {
       throw new ParseError(`invalid offset in {${name}}`, offsetStart);
     }
@@ -385,7 +394,7 @@ function parseOptions(
     let selector: string;
 
     if (isPlural && message[state.index] === '=') {
-      const digits = /^-?\d+/.exec(message.slice(state.index + 1))?.[0];
+      const digits = INTEGER.exec(message.slice(state.index + 1))?.[0];
       if (!digits)
         throw new ParseError(`invalid case in {${name}}`, selectorStart);
       selector = `=${digits}`;
@@ -491,7 +500,7 @@ function readIdentifier(state: State): string {
 
   while (state.index < message.length) {
     const char = message[state.index] ?? '';
-    if (WHITESPACE.test(char) || SYNTAX.test(char)) break;
+    if (IDENTIFIER_END.test(char)) break;
     state.index++;
   }
 

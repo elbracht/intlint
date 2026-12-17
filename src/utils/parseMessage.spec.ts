@@ -89,6 +89,21 @@ describe('parseMessage', () => {
       expect(parseMessage('{0} {first_name} {größe}').error).toBeUndefined();
     });
 
+    it('should end names at Unicode whitespace and syntax characters', () => {
+      expect(parseMessage('{name }').error).toBe(
+        'invalid placeholder name in {name at column 1',
+      );
+      expect(parseMessage('{a«b}').error).toBe(
+        'invalid placeholder name in {a at column 1',
+      );
+    });
+
+    it('should count columns in characters, not UTF-16 units', () => {
+      expect(parseMessage('😀 {a').error).toBe(
+        'unclosed placeholder {a} at column 3',
+      );
+    });
+
     it.each([
       ['Hello {name', 'unclosed placeholder {name} at column 7'],
       ['Hello {', 'unclosed placeholder at column 7'],
@@ -234,6 +249,21 @@ describe('parseMessage', () => {
       ['{n, plural, other {b', 'unclosed case "other" in {n} at column 19'],
     ])('should report %j', (message, error) => {
       expect(parseMessage(message)).toEqual({ error });
+    });
+
+    it('should allow a sign in exact cases and offsets', () => {
+      expect(
+        parseMessage('{n, plural, offset:+1 =+1 {a} =-1 {b} other {c}}').nodes,
+      ).toMatchObject([
+        {
+          offset: 1,
+          options: [
+            { selector: '=+1' },
+            { selector: '=-1' },
+            { selector: 'other' },
+          ],
+        },
+      ]);
     });
 
     it('should allow any case name in a select', () => {
