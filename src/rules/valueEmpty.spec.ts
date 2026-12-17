@@ -23,13 +23,22 @@ describe('valueEmpty', () => {
     ]);
   });
 
+  it('should accept a single pattern in allow', () => {
+    const context = createContext({ app: { title: '', imageAlt: '' } });
+
+    expect(valueEmpty.check(context, { allow: '**.imageAlt' })).toEqual([
+      { locale: 'en', key: 'app.title', message: 'Empty text' },
+    ]);
+  });
+
   it('should validate the options', () => {
     expect(valueEmpty.validate?.(options)).toBeUndefined();
+    expect(valueEmpty.validate?.({ allow: '**.alt' })).toBeUndefined();
     expect(valueEmpty.validate?.(true)).toBe(
       'options must be an object, use {} for no exceptions',
     );
-    expect(valueEmpty.validate?.({ allow: '**.alt' })).toBe(
-      'allow must be an array of patterns',
+    expect(valueEmpty.validate?.({ allow: [1] })).toBe(
+      'allow must be a pattern or an array of patterns',
     );
   });
 });

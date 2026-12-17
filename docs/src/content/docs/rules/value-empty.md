@@ -49,9 +49,9 @@ app.description  error  Empty text  value-empty
 
 ## Options
 
-| Option  | Type       | Description                                                                 |
-| ------- | ---------- | --------------------------------------------------------------------------- |
-| `allow` | `string[]` | [Patterns](/intlint/configuration/#key-patterns) of keys that may be empty. |
+| Option  | Type                 | Description                                                                 |
+| ------- | -------------------- | --------------------------------------------------------------------------- |
+| `allow` | `string \| string[]` | [Patterns](/intlint/configuration/#key-patterns) of keys that may be empty. |
 
 Enable the rule without exceptions with an empty object: `'value-empty': {}`.
 
