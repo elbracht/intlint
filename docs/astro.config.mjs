@@ -38,31 +38,17 @@ export default defineConfig({
           label: 'Rules',
           items: [
             { label: 'Overview', slug: 'rules' },
-            {
-              label: 'Keys',
-              items: [
-                'rules/key-order',
-                'rules/key-allowed',
-                'rules/key-path',
-                'rules/key-suffix',
-              ],
-            },
-            {
-              label: 'Values',
-              items: [
-                'rules/value-type',
-                'rules/value-empty',
-                'rules/value-pattern',
-              ],
-            },
-            {
-              label: 'ICU',
-              items: ['rules/icu-syntax', 'rules/icu-args'],
-            },
-            {
-              label: 'Locales',
-              items: ['rules/locale-sync', 'rules/locale-untranslated'],
-            },
+            'rules/key-order',
+            'rules/key-allowed',
+            'rules/key-path',
+            'rules/key-suffix',
+            'rules/value-type',
+            'rules/value-empty',
+            'rules/value-pattern',
+            'rules/icu-syntax',
+            'rules/icu-args',
+            'rules/locale-sync',
+            'rules/locale-untranslated',
           ],
         },
       ],
