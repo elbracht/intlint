@@ -108,7 +108,21 @@ describe('keyPath', () => {
       '"a.*" must be an object with a path',
     );
     expect(
-      keyPath.validate?.({ 'a.*': { path: 'src/*/', case: 'kebab' } }),
-    ).toBe('"a.*": case must be "camel"');
+      keyPath.validate?.({ 'a.*': { path: 'src/*/', case: 'upper' } }),
+    ).toBe('"a.*": case must be one of "camel", "pascal", "kebab", "snake"');
+  });
+
+  it.each([
+    ['pascal', { SignIn: {}, AccountDeleted: {} }],
+    ['kebab', { 'sign-in': {}, 'account-deleted': {} }],
+    ['snake', { sign_in: {}, account_deleted: {} }],
+  ] as const)('should convert names to %s case', (nameCase, emails) => {
+    const context = createContext({ emails }, undefined, rootDir);
+
+    expect(
+      keyPath.check(context, {
+        'emails.*': { path: 'emails/*Email.tsx', case: nameCase },
+      }),
+    ).toEqual([]);
   });
 });
