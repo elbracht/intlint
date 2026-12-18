@@ -5,10 +5,10 @@ description: Keys are sorted by groups and names.
 
 Keys in the source locale are sorted by groups you define. Inside a group, keys follow a fixed list of names or the natural order (`step2` before `step10`).
 
-|             |                                                                                                                   |
-| ----------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Checks**  | Source locale                                                                                                     |
-| **Fixable** | Yes, sorts the source locale. [`locale-sync`](/intlint/rules/locale-sync/) copies the order to the other locales. |
+|             |                                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------------------- |
+| **Checks**  | Source locale                                                                                             |
+| **Fixable** | Yes, sorts the source locale. [`locale-sync`](/rules/locale-sync/) copies the order to the other locales. |
 
 ## Why
 
@@ -64,7 +64,7 @@ The option is an array of groups. Each key belongs to the **first group whose co
 
 | Group property | Type                 | Condition                                                                                  |
 | -------------- | -------------------- | ------------------------------------------------------------------------------------------ |
-| `keys`         | `string \| string[]` | The key matches one of these [patterns](/intlint/configuration/#key-patterns).             |
+| `keys`         | `string \| string[]` | The key matches one of these [patterns](/configuration/#key-patterns).                     |
 | `names`        | `string[]`           | The key name is in the list. Keys of this group are sorted in the order of the list.       |
 | `type`         | `'text' \| 'object'` | The value is a text or an object.                                                          |
 | `suffix`       | `string`             | The key name ends with this suffix and is longer than it (`saveButton`, but not `Button`). |
@@ -81,4 +81,4 @@ Keys that are whole numbers, like `1`, `2` or `404`, always come first in ascend
 
 ## Related
 
-- [`locale-sync`](/intlint/rules/locale-sync/) reports and fixes other locales whose order differs from the source locale.
+- [`locale-sync`](/rules/locale-sync/) reports and fixes other locales whose order differs from the source locale.

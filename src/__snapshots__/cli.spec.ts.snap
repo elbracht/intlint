@@ -30,7 +30,7 @@ playground/messages/de.json
 ✖ 21 problems (21 errors)
   6 errors potentially fixable with the \`--fix\` option.
 
-Rule details: https://elbracht.github.io/intlint/rules/<rule>/
+Rule details: https://intlint.dev/rules/<rule>/
 
 "
 `;

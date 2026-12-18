@@ -80,7 +80,7 @@ The line points to the first place where the file differs from the format of the
 
 The source locale itself is never changed by this rule.
 
-The added empty strings are reported by [`locale-untranslated`](/intlint/rules/locale-untranslated/) until they are translated.
+The added empty strings are reported by [`locale-untranslated`](/rules/locale-untranslated/) until they are translated.
 
 :::caution
 Removing unknown keys also removes their translations. If a key was renamed in the source locale, rename it in the other locales before you run `--fix`.

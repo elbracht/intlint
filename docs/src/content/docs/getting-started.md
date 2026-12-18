@@ -38,7 +38,7 @@ These four rules need no options and are a good start for any project. They make
 - `messages` is the directory of your messages files, relative to the config file.
 - `sourceLocale` is the locale all others are compared with. Its file must exist (`messages/en.json`).
 
-All options are described in [Configuration](/intlint/configuration/).
+All options are described in [Configuration](/configuration/).
 
 ## 3. Add scripts
 
@@ -65,4 +65,4 @@ After `locale-sync` has added a missing key, it is empty. `locale-untranslated` 
 
 ## Next steps
 
-- Add the [key rules](/intlint/rules/) to enforce your naming conventions.
+- Add the [key rules](/rules/) to enforce your naming conventions.

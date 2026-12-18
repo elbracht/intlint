@@ -3,40 +3,40 @@ title: Rules
 description: All rules of intlint at a glance.
 ---
 
-No rule is on by default. Enable a rule by adding it to `rules` in your [config](/intlint/configuration/), with `true` or its options.
+No rule is on by default. Enable a rule by adding it to `rules` in your [config](/configuration/), with `true` or its options.
 
 ## Keys
 
-Rules for the names and the order of your keys. They check the source locale, the other locales follow it through [`locale-sync`](/intlint/rules/locale-sync/).
+Rules for the names and the order of your keys. They check the source locale, the other locales follow it through [`locale-sync`](/rules/locale-sync/).
 
-| Rule                                         | Description                                           |
-| -------------------------------------------- | ----------------------------------------------------- |
-| [`key-order`](/intlint/rules/key-order/)     | Keys are sorted by groups and names                   |
-| [`key-allowed`](/intlint/rules/key-allowed/) | Keys at a position only use allowed names             |
-| [`key-path`](/intlint/rules/key-path/)       | Keys are named after a folder or file of your project |
-| [`key-suffix`](/intlint/rules/key-suffix/)   | Objects end with a type suffix, texts don't           |
+| Rule                                 | Description                                           |
+| ------------------------------------ | ----------------------------------------------------- |
+| [`key-order`](/rules/key-order/)     | Keys are sorted by groups and names                   |
+| [`key-allowed`](/rules/key-allowed/) | Keys at a position only use allowed names             |
+| [`key-path`](/rules/key-path/)       | Keys are named after a folder or file of your project |
+| [`key-suffix`](/rules/key-suffix/)   | Objects end with a type suffix, texts don't           |
 
 ## Values
 
-| Rule                                             | Description                               |
-| ------------------------------------------------ | ----------------------------------------- |
-| [`value-type`](/intlint/rules/value-type/)       | Values at a position are texts or objects |
-| [`value-empty`](/intlint/rules/value-empty/)     | Texts are not empty                       |
-| [`value-pattern`](/intlint/rules/value-pattern/) | Texts match a regular expression          |
+| Rule                                     | Description                               |
+| ---------------------------------------- | ----------------------------------------- |
+| [`value-type`](/rules/value-type/)       | Values at a position are texts or objects |
+| [`value-empty`](/rules/value-empty/)     | Texts are not empty                       |
+| [`value-pattern`](/rules/value-pattern/) | Texts match a regular expression          |
 
 ## ICU
 
-| Rule                                       | Description                                                    |
-| ------------------------------------------ | -------------------------------------------------------------- |
-| [`icu-syntax`](/intlint/rules/icu-syntax/) | Texts are valid ICU messages                                   |
-| [`icu-args`](/intlint/rules/icu-args/)     | Other locales use the same placeholders, tags and select cases |
+| Rule                               | Description                                                    |
+| ---------------------------------- | -------------------------------------------------------------- |
+| [`icu-syntax`](/rules/icu-syntax/) | Texts are valid ICU messages                                   |
+| [`icu-args`](/rules/icu-args/)     | Other locales use the same placeholders, tags and select cases |
 
 ## Locales
 
-| Rule                                                         | Description                                                     |
-| ------------------------------------------------------------ | --------------------------------------------------------------- |
-| [`locale-sync`](/intlint/rules/locale-sync/)                 | Other locales have the keys and the format of the source locale |
-| [`locale-untranslated`](/intlint/rules/locale-untranslated/) | Other locales translate every text                              |
+| Rule                                                 | Description                                                     |
+| ---------------------------------------------------- | --------------------------------------------------------------- |
+| [`locale-sync`](/rules/locale-sync/)                 | Other locales have the keys and the format of the source locale |
+| [`locale-untranslated`](/rules/locale-untranslated/) | Other locales translate every text                              |
 
 ## Recommended start
 

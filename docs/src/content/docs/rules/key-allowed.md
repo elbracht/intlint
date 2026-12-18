@@ -54,7 +54,7 @@ app.home.metadata.titel  error  Unknown key, allowed are title, description     
 
 ## Options
 
-An object that maps a [key pattern](/intlint/configuration/#key-patterns) to the allowed names.
+An object that maps a [key pattern](/configuration/#key-patterns) to the allowed names.
 
 | Key       | Value      | Description                                    |
 | --------- | ---------- | ---------------------------------------------- |
@@ -64,4 +64,4 @@ Keys that match no pattern are not checked.
 
 ## Related
 
-- [`key-path`](/intlint/rules/key-path/) takes the allowed names from your file system instead of a list.
+- [`key-path`](/rules/key-path/) takes the allowed names from your file system instead of a list.

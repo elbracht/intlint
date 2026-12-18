@@ -68,7 +68,7 @@ role    error  Missing case "editor" in {role}                  icu-args
 
 Placeholders inside nested cases count too. A placeholder that is a `plural` in one case and a text in another has both types.
 
-Texts that are empty in either locale are skipped, see [`locale-untranslated`](/intlint/rules/locale-untranslated/). Invalid texts are skipped as well, see [`icu-syntax`](/intlint/rules/icu-syntax/).
+Texts that are empty in either locale are skipped, see [`locale-untranslated`](/rules/locale-untranslated/). Invalid texts are skipped as well, see [`icu-syntax`](/rules/icu-syntax/).
 
 ## Options
 

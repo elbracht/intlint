@@ -48,7 +48,7 @@ npx intlint --fix  # fix what can be fixed, then report the rest
 
 ## Documentation
 
-All rules and options: **https://elbracht.github.io/intlint/**
+All rules and options: **https://intlint.dev/**
 
 ## License
 

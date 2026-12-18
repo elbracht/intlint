@@ -25,11 +25,11 @@ hero:
       </div>
   actions:
     - text: Get started
-      link: /intlint/getting-started/
+      link: /getting-started/
       attrs:
         data-icon: arrow-right
     - text: Browse the rules
-      link: /intlint/rules/
+      link: /rules/
       attrs:
         data-icon: book-open
       variant: minimal
@@ -48,7 +48,7 @@ import Snippet from '../../components/Snippet.astro';
     icon="languages"
     color="green"
     title="No missing translations"
-    href="/intlint/rules/locale-untranslated/"
+    href="/rules/locale-untranslated/"
   >
     Every locale has every key of your source locale, and every key has a text. Missing and empty translations are reported before your users see a fallback.
 
@@ -69,7 +69,7 @@ import Snippet from '../../components/Snippet.astro';
     icon="package-check"
     color="accent"
     title="Zero dependencies"
-    href="/intlint/getting-started/"
+    href="/getting-started/"
   >
     Only Node.js built-ins, nothing else ends up in your `node_modules`.
   </Card>
@@ -77,7 +77,7 @@ import Snippet from '../../components/Snippet.astro';
     icon="unlink"
     color="orange"
     title="Catches what translators break"
-    href="/intlint/rules/icu-args/"
+    href="/rules/icu-args/"
   >
     A renamed placeholder is still valid ICU, but at runtime the value is missing.
 
@@ -94,7 +94,7 @@ import Snippet from '../../components/Snippet.astro';
     icon="braces"
     color="red"
     title="Broken ICU fails the lint, not production"
-    href="/intlint/rules/icu-syntax/"
+    href="/rules/icu-syntax/"
   >
     Every message in every locale is parsed ahead of time.
 
@@ -108,7 +108,7 @@ import Snippet from '../../components/Snippet.astro';
     icon="list-tree"
     color="blue"
     title="Your conventions, enforced"
-    href="/intlint/rules/key-path/"
+    href="/rules/key-path/"
   >
     Every component namespace needs a folder, so texts of deleted components don't linger.
 

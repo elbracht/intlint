@@ -51,7 +51,7 @@ describe('formatReport', () => {
         '✖ 3 problems (3 errors)',
         '  1 error potentially fixable with the `--fix` option.',
         '',
-        'Rule details: https://elbracht.github.io/intlint/rules/<rule>/',
+        'Rule details: https://intlint.dev/rules/<rule>/',
         '',
       ].join('\n'),
     );

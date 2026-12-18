@@ -50,12 +50,12 @@ app.home.metadata.title  error  Must match / - Acme$/  value-pattern
 
 An array of entries. A text is checked against every entry its key matches.
 
-| Property  | Type                 | Required | Description                                                            |
-| --------- | -------------------- | -------- | ---------------------------------------------------------------------- |
-| `keys`    | `string \| string[]` | yes      | [Patterns](/intlint/configuration/#key-patterns) of the keys to check. |
-| `pattern` | `RegExp`             | yes      | Regular expression the texts must match.                               |
+| Property  | Type                 | Required | Description                                                    |
+| --------- | -------------------- | -------- | -------------------------------------------------------------- |
+| `keys`    | `string \| string[]` | yes      | [Patterns](/configuration/#key-patterns) of the keys to check. |
+| `pattern` | `RegExp`             | yes      | Regular expression the texts must match.                       |
 
-Empty texts are skipped. [`value-empty`](/intlint/rules/value-empty/) and [`locale-untranslated`](/intlint/rules/locale-untranslated/) report them.
+Empty texts are skipped. [`value-empty`](/rules/value-empty/) and [`locale-untranslated`](/rules/locale-untranslated/) report them.
 
 :::caution
 Avoid the `g` and `y` flags. A regular expression with these flags remembers its position between texts, so the same text can match once and fail the next time.
