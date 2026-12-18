@@ -19,8 +19,6 @@ export type KeyOrderGroup = {
   /** Key names, sorted in this order instead of the natural order. */
   names?: string[];
   type?: 'text' | 'object';
-  /** Suffix the key name ends with, e.g. `Button` for `saveButton`. */
-  suffix?: string;
 };
 
 /** Groups in the order they come in every object. */
@@ -51,15 +49,10 @@ export const keyOrder: Rule<KeyOrderOptions> = {
       const at = `group ${index}`;
       if (!isObject(group)) return `${at} must be an object`;
 
-      const unknown = findUnknownKey(group, [
-        'keys',
-        'names',
-        'type',
-        'suffix',
-      ]);
+      const unknown = findUnknownKey(group, ['keys', 'names', 'type']);
       if (unknown) return `${at} has an unknown condition "${unknown}"`;
 
-      const { keys, names, type, suffix } = group;
+      const { keys, names, type } = group;
       if (keys !== undefined && !isPatterns(keys)) {
         return `${at}: keys must be a pattern or an array of patterns`;
       }
@@ -68,9 +61,6 @@ export const keyOrder: Rule<KeyOrderOptions> = {
       }
       if (type !== undefined && type !== 'text' && type !== 'object') {
         return `${at}: type must be "text" or "object"`;
-      }
-      if (suffix !== undefined && typeof suffix !== 'string') {
-        return `${at}: suffix must be a string`;
       }
     }
   },
@@ -185,7 +175,7 @@ function isIndexName(name: string): boolean {
 }
 
 function matchGroup(
-  { keys, names, type, suffix }: KeyOrderGroup,
+  { keys, names, type }: KeyOrderGroup,
   key: string,
   name: string,
   value: string | Messages,
@@ -194,9 +184,7 @@ function matchGroup(
     (keys === undefined || matchKey(keys, key)) &&
     (names === undefined || names.includes(name)) &&
     (type === undefined ||
-      type === (typeof value === 'string' ? 'text' : 'object')) &&
-    (suffix === undefined ||
-      (name.length > suffix.length && name.endsWith(suffix)))
+      type === (typeof value === 'string' ? 'text' : 'object'))
   );
 }
 

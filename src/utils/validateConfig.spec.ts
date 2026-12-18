@@ -35,8 +35,8 @@ describe('validateConfig', () => {
       'invalid options for rule "icu-syntax": options must be true, the rule has no options',
     ],
     [
-      { ...base, rules: { 'key-suffix': {} } },
-      'invalid options for rule "key-suffix": keys must be a pattern or an array of patterns',
+      { ...base, rules: { 'key-order': {} } },
+      'invalid options for rule "key-order": options must be an array of groups',
     ],
   ])('should reject %j', (config, message) => {
     expect(() => validateConfig(config, 'intlint.config.mts')).toThrow(
