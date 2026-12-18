@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/elbracht/intlint/compare/v0.4.0...v0.5.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* unify the options of all rules ([#7](https://github.com/elbracht/intlint/issues/7))
+
+### Features
+
+* unify the options of all rules ([#7](https://github.com/elbracht/intlint/issues/7)) ([f720827](https://github.com/elbracht/intlint/commit/f72082707ca37a7be48d9a918fbd3c8b034f0b9e))
+
 ## [0.4.0](https://github.com/elbracht/intlint/compare/v0.3.1...v0.4.0) (2026-12-18)
 
 
