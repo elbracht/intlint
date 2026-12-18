@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/elbracht/intlint/compare/v0.3.1...v0.4.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove key-suffix rule ([#5](https://github.com/elbracht/intlint/issues/5))
+
+### Features
+
+* remove key-suffix rule ([#5](https://github.com/elbracht/intlint/issues/5)) ([4c59ca2](https://github.com/elbracht/intlint/commit/4c59ca2b0c58ec6ce6a8b499300ed75efdf17d8d))
+
 ## [0.3.1](https://github.com/elbracht/intlint/compare/v0.3.0...v0.3.1) (2026-12-18)
 
 
