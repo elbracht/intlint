@@ -1,6 +1,6 @@
 {
   "name": "intlint",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Zero-dependency linter for ICU message files: key structure, values, ICU syntax and locale sync.",
   "keywords": [
     "i18n",

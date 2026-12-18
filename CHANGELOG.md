@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/elbracht/intlint/compare/v0.3.0...v0.3.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* move docs to intlint.dev ([#2](https://github.com/elbracht/intlint/issues/2)) ([464d8fb](https://github.com/elbracht/intlint/commit/464d8fb4fca15ba86af813423eba56bb1a0fb868))
+
 ## [0.3.0](https://github.com/elbracht/intlint/compare/v0.2.0...v0.3.0) (2026-12-17)
 
 
