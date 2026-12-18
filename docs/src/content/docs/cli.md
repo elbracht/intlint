@@ -9,12 +9,12 @@ intlint [options]
 
 ## Options
 
-| Option                  | Description                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{mts,ts,js,mjs}` in the current directory.              |
-| `--fix`                 | Fix fixable problems, write the [changed files](/intlint/configuration/#fixes), then report the remaining problems. |
-| `-h`, `--help`          | Show the help.                                                                                                      |
-| `-v`, `--version`       | Show the version.                                                                                                   |
+| Option                  | Description                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `-c`, `--config <path>` | Path to the config file. Default: the first `intlint.config.{mts,ts,js,mjs}` in the current directory.      |
+| `--fix`                 | Fix fixable problems, write the [changed files](/configuration/#fixes), then report the remaining problems. |
+| `-h`, `--help`          | Show the help.                                                                                              |
+| `-v`, `--version`       | Show the version.                                                                                           |
 
 ## Output
 
@@ -28,7 +28,7 @@ messages/de.json
 ✖ 2 problems (2 errors)
   1 error potentially fixable with the `--fix` option.
 
-Rule details: https://elbracht.github.io/intlint/rules/<rule>/
+Rule details: https://intlint.dev/rules/<rule>/
 ```
 
 Problems are sorted by the position of their key in the file. Colors are turned off when the output is not a terminal or `NO_COLOR` is set.

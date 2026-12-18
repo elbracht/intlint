@@ -12,7 +12,7 @@ Other locales have a text wherever the source locale has one.
 
 ## Why
 
-An empty translation is worse than a missing one: most libraries don't fall back to the source locale, they render nothing. Empty strings appear when keys are added by [`locale-sync`](/intlint/rules/locale-sync/) or by hand and the translation is postponed. This rule makes sure the postponed work doesn't get lost.
+An empty translation is worse than a missing one: most libraries don't fall back to the source locale, they render nothing. Empty strings appear when keys are added by [`locale-sync`](/rules/locale-sync/) or by hand and the translation is postponed. This rule makes sure the postponed work doesn't get lost.
 
 ## Examples
 
@@ -59,5 +59,5 @@ None. Enable the rule with `true`.
 
 ## Related
 
-- [`value-empty`](/intlint/rules/value-empty/) reports empty texts in the source locale.
-- [`locale-sync`](/intlint/rules/locale-sync/) reports keys that are missing entirely.
+- [`value-empty`](/rules/value-empty/) reports empty texts in the source locale.
+- [`locale-sync`](/rules/locale-sync/) reports keys that are missing entirely.

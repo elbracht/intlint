@@ -49,12 +49,12 @@ app.description  error  Empty text  value-empty
 
 ## Options
 
-| Option  | Type                 | Description                                                                 |
-| ------- | -------------------- | --------------------------------------------------------------------------- |
-| `allow` | `string \| string[]` | [Patterns](/intlint/configuration/#key-patterns) of keys that may be empty. |
+| Option  | Type                 | Description                                                         |
+| ------- | -------------------- | ------------------------------------------------------------------- |
+| `allow` | `string \| string[]` | [Patterns](/configuration/#key-patterns) of keys that may be empty. |
 
 Enable the rule without exceptions with an empty object: `'value-empty': {}`.
 
 ## Related
 
-- [`locale-untranslated`](/intlint/rules/locale-untranslated/) reports empty texts in the other locales. Keys that are empty in the source locale may stay empty there too.
+- [`locale-untranslated`](/rules/locale-untranslated/) reports empty texts in the other locales. Keys that are empty in the source locale may stay empty there too.

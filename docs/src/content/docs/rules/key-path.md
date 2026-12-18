@@ -71,7 +71,7 @@ Not every folder needs a key. A component without texts is fine.
 
 ## Options
 
-An object that maps a [key pattern](/intlint/configuration/#key-patterns) to where the names come from.
+An object that maps a [key pattern](/configuration/#key-patterns) to where the names come from.
 
 | Property | Type                                        | Description                                                                                                                                               |
 | -------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -95,4 +95,4 @@ Names are split into words at `-`, `_`, spaces and where a lowercase letter is f
 
 ## Related
 
-- [`key-allowed`](/intlint/rules/key-allowed/) checks names against a fixed list.
+- [`key-allowed`](/rules/key-allowed/) checks names against a fixed list.

@@ -6,7 +6,7 @@ import walkMessages from './walkMessages.ts';
 
 const SEVERITY = 'error';
 
-const RULES_URL = 'https://elbracht.github.io/intlint/rules/';
+const RULES_URL = 'https://intlint.dev/rules/';
 
 /**
  * Formats the problems like ESLint's default formatter: grouped by file, one

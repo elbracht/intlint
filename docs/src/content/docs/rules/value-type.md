@@ -59,12 +59,12 @@ app.settings  error  Must be an object  value-type
 
 An array of entries. A key is checked against every entry it matches.
 
-| Property | Type                 | Required | Description                                                            |
-| -------- | -------------------- | -------- | ---------------------------------------------------------------------- |
-| `keys`   | `string \| string[]` | yes      | [Patterns](/intlint/configuration/#key-patterns) of the keys to check. |
-| `type`   | `'text' \| 'object'` | yes      | Required type of the value.                                            |
-| `ignore` | `string \| string[]` |          | Patterns of keys to skip.                                              |
+| Property | Type                 | Required | Description                                                    |
+| -------- | -------------------- | -------- | -------------------------------------------------------------- |
+| `keys`   | `string \| string[]` | yes      | [Patterns](/configuration/#key-patterns) of the keys to check. |
+| `type`   | `'text' \| 'object'` | yes      | Required type of the value.                                    |
+| `ignore` | `string \| string[]` |          | Patterns of keys to skip.                                      |
 
 ## Related
 
-- [`locale-sync`](/intlint/rules/locale-sync/) makes sure the other locales use the same types as the source locale.
+- [`locale-sync`](/rules/locale-sync/) makes sure the other locales use the same types as the source locale.

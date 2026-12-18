@@ -56,7 +56,7 @@ rules: {
 }
 ```
 
-The options of each rule are described on its page in [Rules](/intlint/rules/).
+The options of each rule are described on its page in [Rules](/rules/).
 
 intlint checks the config when it loads it, because Node doesn't check the types of a config file. Unknown options, unknown rules (with a suggestion for typos) and invalid rule options stop intlint with exit code `2` and a message that names the problem.
 
@@ -84,7 +84,7 @@ keys: ['common.*', '**.errors'];
 
 ## Fixes
 
-With `--fix`, the fixes of all enabled rules run before the checks, in this order: [`key-order`](/intlint/rules/key-order/) first, then [`locale-sync`](/intlint/rules/locale-sync/). So the source locale is sorted first, and the other locales are rebuilt in that order.
+With `--fix`, the fixes of all enabled rules run before the checks, in this order: [`key-order`](/rules/key-order/) first, then [`locale-sync`](/rules/locale-sync/). So the source locale is sorted first, and the other locales are rebuilt in that order.
 
 `--fix` only writes files that a fix changed, all other files stay as they are:
 

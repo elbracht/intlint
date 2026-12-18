@@ -61,7 +61,7 @@ app.delete      error  Object needs a type suffix, it contains "title"  key-suff
 
 | Option      | Type                 | Required | Description                                                                                                                         |
 | ----------- | -------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `keys`      | `string \| string[]` | yes      | [Patterns](/intlint/configuration/#key-patterns) of the keys to check.                                                              |
+| `keys`      | `string \| string[]` | yes      | [Patterns](/configuration/#key-patterns) of the keys to check.                                                                      |
 | `suffixes`  | `string[]`           | yes      | Allowed type suffixes. A name only counts as suffixed if it is longer than the suffix.                                              |
 | `ignore`    | `string \| string[]` |          | Patterns of keys to skip, e.g. keys with a fixed meaning like `title`.                                                              |
 | `childKeys` | `string \| string[]` |          | Objects only need a suffix if one of their direct children matches these patterns. Without this option, **every** object needs one. |
@@ -70,4 +70,4 @@ app.delete      error  Object needs a type suffix, it contains "title"  key-suff
 
 ## Related
 
-- [`key-order`](/intlint/rules/key-order/) can sort suffixed objects into their own groups with `{ type: 'object', suffix: 'Button' }`.
+- [`key-order`](/rules/key-order/) can sort suffixed objects into their own groups with `{ type: 'object', suffix: 'Button' }`.

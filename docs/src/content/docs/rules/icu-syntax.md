@@ -80,4 +80,4 @@ None. Enable the rule with `true`.
 
 ## Related
 
-- [`icu-args`](/intlint/rules/icu-args/) compares the placeholders of valid messages between locales. Invalid messages are skipped there and only reported by this rule.
+- [`icu-args`](/rules/icu-args/) compares the placeholders of valid messages between locales. Invalid messages are skipped there and only reported by this rule.
