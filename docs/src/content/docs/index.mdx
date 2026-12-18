@@ -35,25 +35,128 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid } from '@astrojs/starlight/components';
-
 import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import Compare from '../../components/Compare.astro';
+import Feature from '../../components/Feature.astro';
+import Matrix from '../../components/Matrix.astro';
+import Snippet from '../../components/Snippet.astro';
 
-<CardGrid>
-  <Card title="ICU aware" icon="braces">
-    Its own ICU parser checks syntax, placeholders, tags and select cases in
-    every locale, exactly like your i18n library reads them.
+<CardGrid eyebrow="Features" title="Everything your translations need">
+  <Card
+    span={4}
+    icon="languages"
+    color="green"
+    title="No missing translations"
+    href="/intlint/rules/locale-untranslated/"
+  >
+    Every locale has every key of your source locale, and every key has a text. Missing and empty translations are reported before your users see a fallback.
+
+    <Matrix
+      slot="visual"
+      locales={['en', 'de', 'fr', 'ja']}
+      rows={[
+        { key: 'home.title', cells: ['ok', 'ok', 'ok', 'ok'] },
+        { key: 'home.save', cells: ['ok', 'ok', 'empty', 'ok'] },
+        { key: 'home.delete', cells: ['ok', 'missing', 'ok', 'ok'] },
+        { key: 'user.name', cells: ['ok', 'ok', 'ok', 'empty'] },
+      ]}
+    />
+
   </Card>
-  <Card title="Locales in sync" icon="languages">
-    Every locale has the keys of the source locale, in the same order and the
-    same format. `--fix` adds missing keys, removes stale ones and formats the
-    files like the source.
+  <Card
+    stat="0"
+    icon="package-check"
+    color="accent"
+    title="Zero dependencies"
+    href="/intlint/getting-started/"
+  >
+    Only Node.js built-ins, nothing else ends up in your `node_modules`.
   </Card>
-  <Card title="Your key conventions" icon="list-tree">
-    Enforce the order, names, suffixes and value types of your keys with a few
-    lines of config.
+  <Card
+    icon="unlink"
+    color="orange"
+    title="Catches what translators break"
+    href="/intlint/rules/icu-args/"
+  >
+    A renamed placeholder is still valid ICU, but at runtime the value is missing.
+
+    <Snippet
+      slot="visual"
+      rows={[
+        { label: 'en', text: 'Invite {name} to {book}', marks: ['{book}'] },
+        { label: 'de', text: '{name} zu {buch} einladen', marks: ['{buch}'], tone: 'incorrect' },
+      ]}
+    />
+
   </Card>
-  <Card title="Zero dependencies" icon="package-check">
-    Only Node.js built-ins. Nothing else ends up in your `node_modules`.
+  <Card
+    icon="braces"
+    color="red"
+    title="Broken ICU fails the lint, not production"
+    href="/intlint/rules/icu-syntax/"
+  >
+    Every message in every locale is parsed ahead of time.
+
+    <Snippet
+      slot="visual"
+      rows={[{ label: 'de', text: 'Hallo {name', marks: ['{name'], tone: 'incorrect' }]}
+    />
+
+  </Card>
+  <Card
+    icon="list-tree"
+    color="blue"
+    title="Your conventions, enforced"
+    href="/intlint/rules/key-path/"
+  >
+    Every component namespace needs a folder, so texts of deleted components don't linger.
+
+    <Snippet
+      slot="visual"
+      rows={[
+        { label: 'key', text: 'components.Header', marks: ['Header'], tone: 'correct' },
+        { label: 'key', text: 'components.Sidebar', marks: ['Sidebar'], tone: 'incorrect' },
+      ]}
+    />
+
   </Card>
 </CardGrid>
+
+<Feature eyebrow="Auto-fix" title="One command keeps every locale in sync">
+  <Compare
+    slot="visual"
+    label="intlint --fix"
+    before={{
+      title: 'de.json',
+      lines: [
+        { type: 'plain', text: '{' },
+        { type: 'plain', text: '  "profile": {' },
+        { type: 'plain', text: '    "email": "E-Mail"' },
+        { type: 'plain', text: '  },' },
+        { type: 'incorrect', text: '  "title": "Einstellungen",' },
+        { type: 'incorrect', text: '  "extra": "Nur hier"' },
+        { type: 'plain', text: '}' },
+      ],
+    }}
+    after={{
+      title: 'de.json',
+      lines: [
+        { type: 'plain', text: '{' },
+        { type: 'correct', text: '  "title": "Einstellungen",' },
+        { type: 'plain', text: '  "profile": {' },
+        { type: 'correct', text: '    "name": "",' },
+        { type: 'plain', text: '    "email": "E-Mail"' },
+        { type: 'plain', text: '  }' },
+        { type: 'plain', text: '}' },
+      ],
+    }}
+  />
+
+`intlint --fix` rebuilds every locale from your source locale and keeps the translations.
+
+- Adds missing keys, empty until someone translates them
+- Removes keys your source locale doesn't have
+- Orders and formats every file like the source
+
+</Feature>

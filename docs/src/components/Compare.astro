@@ -1,0 +1,89 @@
+---
+import getLucideIcon from '../utils/getLucideIcon.ts';
+import Window, { type Line } from './Window.astro';
+
+/**
+ * Two `<Window>`s side by side with a label between them, for example a file
+ * before and after `intlint --fix`. Stacked on small screens.
+ */
+type Props = {
+  before: { title: string; lines: Line[] };
+  after: { title: string; lines: Line[] };
+  /** Text between the windows, for example a command. */
+  label: string;
+};
+
+const { before, after, label } = Astro.props;
+const arrowRight = getLucideIcon('arrow-right', '1em');
+const arrowDown = getLucideIcon('arrow-down', '1em');
+---
+
+<div class="compare">
+  <Window title={before.title} lines={before.lines} />
+  <span class="label">
+    <span class="label-text">{label}</span>
+    <span class="down" aria-hidden="true" set:html={arrowDown} />
+    <span class="right" aria-hidden="true" set:html={arrowRight} />
+  </span>
+  <Window title={after.title} lines={after.lines} />
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .label {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-self: center;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 999px;
+    background: var(--sl-color-accent-low);
+    padding: 0.25rem 0.75rem;
+    color: var(--sl-color-accent-high);
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .label > span {
+    display: flex;
+  }
+
+  .right {
+    display: none !important;
+  }
+
+  /* Side by side: only a round arrow, the heading names the command. */
+  @media (min-width: 72rem) {
+    .compare {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    .label {
+      padding: 0.4rem;
+    }
+
+    .label-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .down {
+      display: none !important;
+    }
+
+    .right {
+      display: flex !important;
+    }
+  }
+</style>
