@@ -6,6 +6,9 @@ const ROOT_KEYS = ['common', 'app', 'components'];
 const FIXED_KEYS = ['metadata', 'title', 'label', 'description', 'errors'];
 const SUFFIXES = ['Button', 'Dialog', 'Section'];
 
+/** Keys below level 2 that end with a type suffix, e.g. `app.home.saveButton`. */
+const SUFFIX_KEYS = SUFFIXES.map((suffix) => `*.*.**.*${suffix}`);
+
 export default defineConfig({
   messages: 'messages',
   sourceLocale: 'en',
@@ -14,20 +17,15 @@ export default defineConfig({
       { keys: '*', names: ROOT_KEYS },
       { keys: '*.**', names: FIXED_KEYS },
       {},
-      ...SUFFIXES.map((suffix) => ({ type: 'object' as const, suffix })),
+      ...SUFFIX_KEYS.map((keys) => ({ keys, type: 'object' as const })),
       { keys: '**.errors.fallback' },
     ],
     'key-allowed': { '*': ROOT_KEYS },
     'key-path': { 'components.*': { path: 'components/*/' } },
-    'key-suffix': {
-      keys: '*.*.**',
-      suffixes: SUFFIXES,
-      ignore: FIXED_KEYS.map((key) => `**.${key}`),
-      childKeys: FIXED_KEYS.map((key) => `**.${key}`),
-    },
     'value-type': [
       { keys: 'common.*', type: 'text' },
       { keys: 'app.*', type: 'object' },
+      { keys: SUFFIX_KEYS, type: 'object' },
     ],
     'value-empty': { allow: ['**.imageAlt'] },
     'value-pattern': [

@@ -14,7 +14,6 @@ Rules for the names and the order of your keys. They check the source locale, th
 | [`key-order`](/rules/key-order/)     | Keys are sorted by groups and names                   |
 | [`key-allowed`](/rules/key-allowed/) | Keys at a position only use allowed names             |
 | [`key-path`](/rules/key-path/)       | Keys are named after a folder or file of your project |
-| [`key-suffix`](/rules/key-suffix/)   | Objects end with a type suffix, texts don't           |
 
 ## Values
 

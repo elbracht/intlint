@@ -18,10 +18,11 @@ Sorted keys are easy to find and produce small diffs. Alphabetical order alone o
 
 ```ts title="intlint.config.mts"
 'key-order': [
-  { keys: '*', names: ['common', 'app'] },  // 1. first level: common, then app
-  { names: ['title', 'description'] },       // 2. fixed keys, in this order
-  {},                                        // 3. all other keys, in natural order
-  { type: 'object', suffix: 'Button' },      // 4. objects ending in Button
+  { keys: '*', names: ['common', 'app'] }, // 1. first level: common, then app
+  { names: ['title', 'description'] },     // 2. these names first, in this order
+  {},                                      // 3. all other keys, in natural order
+  { type: 'object' },                      // 4. objects after texts
+  { keys: '**.errors.fallback' },          // 5. the fallback error last
 ],
 ```
 
@@ -30,7 +31,10 @@ Sorted keys are easy to find and produce small diffs. Alphabetical order alone o
 ```json title="messages/en.json"
 {
   "app": {
-    "saveButton": { "label": "Save" },
+    "errors": {
+      "fallback": "Something went wrong",
+      "notFound": "Page not found"
+    },
     "intro": "Welcome!",
     "title": "Home"
   },
@@ -39,8 +43,9 @@ Sorted keys are easy to find and produce small diffs. Alphabetical order alone o
 ```
 
 ```txt
-app.title  error  Should come before "saveButton"  key-order
-common     error  Should come before "app"         key-order
+app.errors.notFound  error  Should come before "fallback"  key-order
+app.title            error  Should come before "errors"    key-order
+common               error  Should come before "app"       key-order
 ```
 
 Only the first misplaced key of each object is reported. Once it is fixed, the next one shows up, or run `--fix` to sort everything at once.
@@ -53,31 +58,35 @@ Only the first misplaced key of each object is reported. Once it is fixed, the n
   "app": {
     "title": "Home",
     "intro": "Welcome!",
-    "saveButton": { "label": "Save" }
+    "errors": {
+      "notFound": "Page not found",
+      "fallback": "Something went wrong"
+    }
   }
 }
 ```
 
 ## Options
 
-The option is an array of groups. Each key belongs to the **first group whose conditions it meets**. Groups are sorted in the order of the array.
+An array of groups. Each key belongs to the **first group whose conditions it meets**. All given conditions must be met at once.
 
-| Group property | Type                 | Condition                                                                                  |
-| -------------- | -------------------- | ------------------------------------------------------------------------------------------ |
-| `keys`         | `string \| string[]` | The key matches one of these [patterns](/configuration/#key-patterns).                     |
-| `names`        | `string[]`           | The key name is in the list. Keys of this group are sorted in the order of the list.       |
-| `type`         | `'text' \| 'object'` | The value is a text or an object.                                                          |
-| `suffix`       | `string`             | The key name ends with this suffix and is longer than it (`saveButton`, but not `Button`). |
-
-All given conditions must be met at once. Keys without `names` are sorted in natural order inside their group: alphabetically, but with digits compared as numbers, so `step2` comes before `step10`.
+| Property | Type                 | Condition                                                              |
+| -------- | -------------------- | ---------------------------------------------------------------------- |
+| `keys`   | `string \| string[]` | The key matches one of these [patterns](/configuration/#key-patterns). |
+| `names`  | `string[]`           | The key name is in the list.                                           |
+| `type`   | `'text' \| 'object'` | The value is a text or an object.                                      |
 
 ### The rest group
 
-A group without conditions, `{}`, collects all keys that belong to no other group. Its position decides where these keys go. Without a rest group, they go to the end. Only one rest group is allowed.
+A group without conditions, `{}`, collects all keys that belong to no other group. Only one rest group is allowed.
 
-### Numeric keys
+## Sorting
 
-Keys that are whole numbers, like `1`, `2` or `404`, always come first in ascending order: `1`, `2`, `10`. Groups don't apply to them. JavaScript stores these keys in this order in every object, so no other order can be written to a JSON file. Keys like `01` or `1.5` are not whole numbers and are sorted like any other key.
+The keys of each object are sorted in this order:
+
+1. **Numeric keys first.** Keys that are whole numbers, like `1`, `2` or `404`, come first in ascending order, and groups don't apply to them.
+2. **Then by group.** Groups come in the order of the array. Keys of no group go where the rest group is, or to the end without one.
+3. **Inside a group, by name.** A group with `names` follows the order of the list. All other keys are sorted in natural order: alphabetically, but with digits compared as numbers, so `step2` comes before `step10`. Keys like `01` or `1.5` are not whole numbers and are sorted this way too.
 
 ## Related
 

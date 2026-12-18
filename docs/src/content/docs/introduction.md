@@ -8,7 +8,7 @@ intlint is a linter for translation files that contain [ICU messages](https://un
 ```txt
 messages/en.json
   app.home.greeting  error  Invalid ICU: unclosed placeholder {name} at column 7  icu-syntax
-  app.home.delete    error  Object needs a type suffix, it contains "title"       key-suffix
+  app.home.settings  error  Must be an object                                     value-type
 
 messages/de.json
   app.home.title     error  Missing placeholder {name}                            icu-args
@@ -24,12 +24,12 @@ Rule details: https://intlint.dev/rules/<rule>/
 
 Rules come in four groups. You enable only the ones you want.
 
-| Group       | Checks                                                                            | Rules                                                                                                                                      |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Keys**    | Your naming conventions: order, allowed names, suffixes, matching source files    | [`key-order`](/rules/key-order/), [`key-allowed`](/rules/key-allowed/), [`key-path`](/rules/key-path/), [`key-suffix`](/rules/key-suffix/) |
-| **Values**  | Texts vs. objects, empty texts, required patterns                                 | [`value-type`](/rules/value-type/), [`value-empty`](/rules/value-empty/), [`value-pattern`](/rules/value-pattern/)                         |
-| **ICU**     | Valid syntax and the same placeholders, tags and cases in every locale            | [`icu-syntax`](/rules/icu-syntax/), [`icu-args`](/rules/icu-args/)                                                                         |
-| **Locales** | Every locale has the keys and the format of the source locale and translates them | [`locale-sync`](/rules/locale-sync/), [`locale-untranslated`](/rules/locale-untranslated/)                                                 |
+| Group       | Checks                                                                            | Rules                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Keys**    | Your naming conventions: order, allowed names, matching source files              | [`key-order`](/rules/key-order/), [`key-allowed`](/rules/key-allowed/), [`key-path`](/rules/key-path/)             |
+| **Values**  | Texts vs. objects, empty texts, required patterns                                 | [`value-type`](/rules/value-type/), [`value-empty`](/rules/value-empty/), [`value-pattern`](/rules/value-pattern/) |
+| **ICU**     | Valid syntax and the same placeholders, tags and cases in every locale            | [`icu-syntax`](/rules/icu-syntax/), [`icu-args`](/rules/icu-args/)                                                 |
+| **Locales** | Every locale has the keys and the format of the source locale and translates them | [`locale-sync`](/rules/locale-sync/), [`locale-untranslated`](/rules/locale-untranslated/)                         |
 
 ## Which files it reads
 

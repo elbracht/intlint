@@ -9,8 +9,7 @@ playground/messages/en.json
   app.home.metadata.title    error  Must match / - Playground$/                           value-pattern
   app.home.description       error  Empty text                                            value-empty
   app.home.greeting          error  Invalid ICU: unclosed placeholder {name} at column 7  icu-syntax
-  app.home.saveButton        error  Text must not end with the type suffix Button         key-suffix
-  app.home.delete            error  Object needs a type suffix, it contains "title"       key-suffix
+  app.home.saveButton        error  Must be an object                                     value-type
   app.home.errors            error  Should come before "greeting"                         key-order
   app.home.errors.rateLimit  error  Should come before "fallback"                         key-order
   app.settings               error  Must be an object                                     value-type
@@ -27,7 +26,7 @@ playground/messages/de.json
   app.home.errors.rateLimit  error  Missing key                                               locale-sync
   app.home.extra             error  Not defined in en                                         locale-sync
 
-✖ 21 problems (21 errors)
+✖ 20 problems (20 errors)
   6 errors potentially fixable with the \`--fix\` option.
 
 Rule details: https://intlint.dev/rules/<rule>/

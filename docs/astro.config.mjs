@@ -46,7 +46,6 @@ export default defineConfig({
             'rules/key-order',
             'rules/key-allowed',
             'rules/key-path',
-            'rules/key-suffix',
             'rules/value-type',
             'rules/value-empty',
             'rules/value-pattern',
