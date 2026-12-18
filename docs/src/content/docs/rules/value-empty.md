@@ -3,7 +3,7 @@ title: value-empty
 description: Texts in the source locale are not empty.
 ---
 
-Texts in the source locale are not empty or whitespace only, except for keys you allow.
+Texts in the source locale are not empty or whitespace only, except for keys you ignore.
 
 |             |               |
 | ----------- | ------------- |
@@ -12,12 +12,12 @@ Texts in the source locale are not empty or whitespace only, except for keys you
 
 ## Why
 
-An empty text in the source locale is almost always a placeholder someone forgot to fill. Your UI shows nothing, and translators have nothing to translate. A few texts can be empty on purpose, for example the alt text of a decorative image. Those you allow explicitly.
+An empty text in the source locale is almost always a placeholder someone forgot to fill. Your UI shows nothing, and translators have nothing to translate. A few texts can be empty on purpose, for example the alt text of a decorative image. Those you ignore explicitly.
 
 ## Examples
 
 ```ts title="intlint.config.mts"
-'value-empty': { allow: ['**.imageAlt'] },
+'value-empty': { ignore: ['**.imageAlt'] },
 ```
 
 ### Incorrect
@@ -49,9 +49,9 @@ app.description  error  Empty text  value-empty
 
 ## Options
 
-| Option  | Type                 | Description                                                         |
-| ------- | -------------------- | ------------------------------------------------------------------- |
-| `allow` | `string \| string[]` | [Patterns](/configuration/#key-patterns) of keys that may be empty. |
+| Option   | Type                 | Description                                                         |
+| -------- | -------------------- | ------------------------------------------------------------------- |
+| `ignore` | `string \| string[]` | [Patterns](/configuration/#key-patterns) of keys that may be empty. |
 
 Enable the rule without exceptions with an empty object: `'value-empty': {}`.
 

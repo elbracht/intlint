@@ -20,14 +20,14 @@ export default defineConfig({
       ...SUFFIX_KEYS.map((keys) => ({ keys, type: 'object' as const })),
       { keys: '**.errors.fallback' },
     ],
-    'key-allowed': { '*': ROOT_KEYS },
-    'key-path': { 'components.*': { path: 'components/*/' } },
+    'key-allowed': [{ keys: '*', names: ROOT_KEYS }],
+    'key-path': [{ keys: 'components.*', path: 'components/*/' }],
     'value-type': [
       { keys: 'common.*', type: 'text' },
       { keys: 'app.*', type: 'object' },
       { keys: SUFFIX_KEYS, type: 'object' },
     ],
-    'value-empty': { allow: ['**.imageAlt'] },
+    'value-empty': { ignore: ['**.imageAlt'] },
     'value-pattern': [
       { keys: 'app.*.metadata.title', pattern: / - Playground$/ },
     ],

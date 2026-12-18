@@ -29,7 +29,7 @@ describe('runRules', () => {
         rule: 'locale-sync',
         locale: 'de',
         key: 'c',
-        message: 'Not defined in en',
+        message: 'Unknown key, not in en',
         file: '/de.json',
         fixable: true,
       },

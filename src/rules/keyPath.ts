@@ -7,11 +7,14 @@ import changeCase from '../utils/changeCase.ts';
 import findUnknownKey from '../utils/findUnknownKey.ts';
 import getKeyName from '../utils/getKeyName.ts';
 import isObject from '../utils/isObject.ts';
+import isPatterns from '../utils/isPatterns.ts';
 import matchGlob from '../utils/matchGlob.ts';
 import matchKey from '../utils/matchKey.ts';
 import walkMessages from '../utils/walkMessages.ts';
 
-export type KeyPathSource = {
+export type KeyPathOptions = {
+  /** Patterns of the keys to check, e.g. `components.*`. */
+  keys: string | string[];
   /**
    * Glob relative to the config file with exactly one `*` for the key name,
    * e.g. `src/emails/*Email.tsx`. A trailing `/` matches folders, otherwise
@@ -24,12 +27,11 @@ export type KeyPathSource = {
    * must match the names exactly.
    */
   case?: NameCase;
-};
+  /** Patterns of the keys that are skipped. */
+  ignore?: string | string[];
+}[];
 
 const NAME_CASES: NameCase[] = ['camel', 'pascal', 'kebab', 'snake'];
-
-/** Key pattern → where the names of keys matching it come from. */
-export type KeyPathOptions = Record<string, KeyPathSource>;
 
 /**
  * key-path: in the source locale, keys matching a pattern are named like a
@@ -38,43 +40,53 @@ export type KeyPathOptions = Record<string, KeyPathSource>;
  */
 export const keyPath: Rule<KeyPathOptions> = {
   validate(options) {
-    if (!isObject(options)) {
-      return 'options must be an object of key patterns to paths';
-    }
+    if (!Array.isArray(options)) return 'options must be an array of entries';
 
-    for (const [pattern, pathSource] of Object.entries(options)) {
-      const at = `"${pattern}"`;
-      if (!isObject(pathSource)) return `${at} must be an object with a path`;
+    for (const [index, entry] of options.entries()) {
+      const at = `entry ${index}`;
+      if (!isObject(entry)) return `${at} must be an object`;
 
-      const unknown = findUnknownKey(pathSource, ['path', 'case']);
+      const unknown = findUnknownKey(entry, ['keys', 'path', 'case', 'ignore']);
       if (unknown) return `${at} has an unknown option "${unknown}"`;
 
-      if (typeof pathSource.path !== 'string') {
+      if (!isPatterns(entry.keys)) {
+        return `${at}: keys must be a pattern or an array of patterns`;
+      }
+      if (typeof entry.path !== 'string') {
         return `${at}: path must be a string`;
       }
+      if (countNameStars(getSegments(entry.path)) !== 1) {
+        return `${at}: path must contain exactly one *`;
+      }
       if (
-        pathSource.case !== undefined &&
-        !NAME_CASES.includes(pathSource.case as NameCase)
+        entry.case !== undefined &&
+        !NAME_CASES.includes(entry.case as NameCase)
       ) {
         return `${at}: case must be one of ${NAME_CASES.map((name) => `"${name}"`).join(', ')}`;
+      }
+      if (entry.ignore !== undefined && !isPatterns(entry.ignore)) {
+        return `${at}: ignore must be a pattern or an array of patterns`;
       }
     }
   },
 
   check({ source, rootDir }, options) {
     const issues: RuleIssue[] = [];
-    const sources = Object.entries(options).map(
-      ([pattern, pathSource]) =>
-        [pattern, pathSource, getNames(rootDir, pathSource)] as const,
+    const entries = options.map(
+      (entry) => [entry, getNames(rootDir, entry)] as const,
     );
 
     walkMessages(source.messages, (key) => {
-      for (const [pattern, pathSource, names] of sources) {
-        if (matchKey(pattern, key) && !names.includes(getKeyName(key))) {
+      for (const [{ keys, path: pattern, ignore = [] }, names] of entries) {
+        if (
+          matchKey(keys, key) &&
+          !matchKey(ignore, key) &&
+          !names.includes(getKeyName(key))
+        ) {
           issues.push({
             locale: source.locale,
             key,
-            message: `No match for ${pathSource.path}`,
+            message: `No match for ${pattern}`,
           });
         }
       }
@@ -84,22 +96,27 @@ export const keyPath: Rule<KeyPathOptions> = {
   },
 };
 
-function getNames(
-  rootDir: string,
-  { path: pattern, case: nameCase }: KeyPathSource,
-): string[] {
-  const isFolder = pattern.endsWith('/');
-  const segments = (isFolder ? pattern.slice(0, -1) : pattern).split('/');
+/** Splits a path into its segments, without the trailing `/` of folders. */
+function getSegments(pattern: string): string[] {
+  return (pattern.endsWith('/') ? pattern.slice(0, -1) : pattern).split('/');
+}
 
-  const starCount =
+/** Counts the `*` that stand for the name, so all except `**` segments. */
+function countNameStars(segments: string[]): number {
+  return (
     segments
       .filter((segment) => segment !== '**')
       .join('')
-      .split('*').length - 1;
+      .split('*').length - 1
+  );
+}
 
-  if (starCount !== 1) {
-    throw new Error(`key-path: ${pattern} must contain exactly one *`);
-  }
+function getNames(
+  rootDir: string,
+  { path: pattern, case: nameCase }: KeyPathOptions[number],
+): string[] {
+  const isFolder = pattern.endsWith('/');
+  const segments = getSegments(pattern);
 
   const baseDir = path.join(
     rootDir,

@@ -46,6 +46,29 @@ describe('valuePattern', () => {
     expect(valuePattern.check(context, options)).toEqual([]);
   });
 
+  it('should skip keys matching ignore', () => {
+    const context = createContext({
+      app: { metadata: { title: 'Home' } },
+      legacy: { metadata: { title: 'Old' } },
+    });
+
+    expect(
+      valuePattern.check(context, [
+        {
+          keys: '**.metadata.title',
+          pattern: / - RealmForge$/,
+          ignore: 'legacy.**',
+        },
+      ]),
+    ).toEqual([
+      {
+        locale: 'en',
+        key: 'app.metadata.title',
+        message: 'Must match / - RealmForge$/',
+      },
+    ]);
+  });
+
   it('should validate the options', () => {
     expect(valuePattern.validate?.(options)).toBeUndefined();
     expect(valuePattern.validate?.([{ keys: '*', pattern: ' - Acme' }])).toBe(
@@ -54,5 +77,8 @@ describe('valuePattern', () => {
     expect(
       valuePattern.validate?.([{ keys: '*', pattern: /x/, flags: 'g' }]),
     ).toBe('entry 0 has an unknown option "flags"');
+    expect(
+      valuePattern.validate?.([{ keys: '*', pattern: /x/, ignore: [1] }]),
+    ).toBe('entry 0: ignore must be a pattern or an array of patterns');
   });
 });

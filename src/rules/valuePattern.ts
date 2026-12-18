@@ -11,6 +11,8 @@ export type ValuePatternOptions = {
   keys: string | string[];
   /** Regular expression the texts must match. */
   pattern: RegExp;
+  /** Patterns of the keys that are skipped. */
+  ignore?: string | string[];
 }[];
 
 /**
@@ -26,7 +28,7 @@ export const valuePattern: Rule<ValuePatternOptions> = {
       const at = `entry ${index}`;
       if (!isObject(entry)) return `${at} must be an object`;
 
-      const unknown = findUnknownKey(entry, ['keys', 'pattern']);
+      const unknown = findUnknownKey(entry, ['keys', 'pattern', 'ignore']);
       if (unknown) return `${at} has an unknown option "${unknown}"`;
 
       if (!isPatterns(entry.keys)) {
@@ -34,6 +36,9 @@ export const valuePattern: Rule<ValuePatternOptions> = {
       }
       if (!(entry.pattern instanceof RegExp)) {
         return `${at}: pattern must be a regular expression`;
+      }
+      if (entry.ignore !== undefined && !isPatterns(entry.ignore)) {
+        return `${at}: ignore must be a pattern or an array of patterns`;
       }
     }
   },
@@ -45,8 +50,12 @@ export const valuePattern: Rule<ValuePatternOptions> = {
       walkMessages(messages, (key, value) => {
         if (typeof value !== 'string' || value.trim() === '') return;
 
-        for (const { keys, pattern } of options) {
-          if (matchKey(keys, key) && !pattern.test(value)) {
+        for (const { keys, pattern, ignore = [] } of options) {
+          if (
+            matchKey(keys, key) &&
+            !matchKey(ignore, key) &&
+            !pattern.test(value)
+          ) {
             issues.push({ locale, key, message: `Must match ${pattern}` });
           }
         }

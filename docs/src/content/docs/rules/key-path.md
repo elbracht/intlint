@@ -17,10 +17,10 @@ If every component has its own namespace, the namespace should disappear with th
 ## Examples
 
 ```ts title="intlint.config.mts"
-'key-path': {
-  'components.*': { path: 'src/components/*/' },
-  'emails.*': { path: 'src/emails/*Email.tsx', case: 'camel' },
-},
+'key-path': [
+  { keys: 'components.*', path: 'src/components/*/' },
+  { keys: 'emails.*', path: 'src/emails/*Email.tsx', case: 'camel' },
+],
 ```
 
 ```txt
@@ -71,14 +71,16 @@ Not every folder needs a key. A component without texts is fine.
 
 ## Options
 
-An object that maps a [key pattern](/configuration/#key-patterns) to where the names come from.
+An array of entries. A key is checked against every entry it matches, so a key that matches two entries needs a match in both paths.
 
-| Property | Type                                        | Description                                                                                                                                               |
-| -------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`   | `string`                                    | Glob relative to the config file with **exactly one** `*` for the key name. A trailing `/` matches folders, otherwise files. `**` matches any subfolders. |
-| `case`   | `'camel' \| 'pascal' \| 'kebab' \| 'snake'` | Converts names to this case before comparing, see below. Without it, keys must match the names exactly.                                                   |
+| Property | Type                                        | Required | Description                                                                                                                                               |
+| -------- | ------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keys`   | `string \| string[]`                        | yes      | [Patterns](/configuration/#key-patterns) of the keys to check.                                                                                            |
+| `path`   | `string`                                    | yes      | Glob relative to the config file with **exactly one** `*` for the key name. A trailing `/` matches folders, otherwise files. `**` matches any subfolders. |
+| `case`   | `'camel' \| 'pascal' \| 'kebab' \| 'snake'` |          | Converts names to this case before comparing, see below. Without it, keys must match the names exactly.                                                   |
+| `ignore` | `string \| string[]`                        |          | Patterns of keys to skip.                                                                                                                                 |
 
-A `path` whose base directory doesn't exist matches nothing, so every key of the pattern is reported.
+A `path` whose base directory doesn't exist matches nothing, so every key of the entry is reported.
 
 ### Cases
 

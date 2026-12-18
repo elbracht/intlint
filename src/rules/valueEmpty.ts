@@ -8,12 +8,12 @@ import walkMessages from '../utils/walkMessages.ts';
 
 export type ValueEmptyOptions = {
   /** Patterns of the keys that may be empty, e.g. decorative `**.imageAlt`. */
-  allow?: string | string[];
+  ignore?: string | string[];
 };
 
 /**
  * value-empty: texts in the source locale are not empty, except for keys
- * matching `allow`. Other locales may leave these keys empty as well, see
+ * matching `ignore`. Other locales may leave these keys empty as well, see
  * `locale-untranslated`.
  */
 export const valueEmpty: Rule<ValueEmptyOptions> = {
@@ -22,22 +22,22 @@ export const valueEmpty: Rule<ValueEmptyOptions> = {
       return 'options must be an object, use {} for no exceptions';
     }
 
-    const unknown = findUnknownKey(options, ['allow']);
+    const unknown = findUnknownKey(options, ['ignore']);
     if (unknown) return `unknown option "${unknown}"`;
 
-    if (options.allow !== undefined && !isPatterns(options.allow)) {
-      return 'allow must be a pattern or an array of patterns';
+    if (options.ignore !== undefined && !isPatterns(options.ignore)) {
+      return 'ignore must be a pattern or an array of patterns';
     }
   },
 
-  check({ source }, { allow = [] }) {
+  check({ source }, { ignore = [] }) {
     const issues: RuleIssue[] = [];
 
     walkMessages(source.messages, (key, value) => {
       if (
         typeof value === 'string' &&
         value.trim() === '' &&
-        !matchKey(allow, key)
+        !matchKey(ignore, key)
       ) {
         issues.push({ locale: source.locale, key, message: 'Empty text' });
       }

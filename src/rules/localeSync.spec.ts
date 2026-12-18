@@ -28,7 +28,7 @@ describe('localeSync', () => {
         key: 'common.cancel',
         message: 'Should come before "save" like in en',
       },
-      { locale: 'de', key: 'app.extra', message: 'Not defined in en' },
+      { locale: 'de', key: 'app.extra', message: 'Unknown key, not in en' },
       { locale: 'de', key: 'app.title', message: 'Must be a text like in en' },
       {
         locale: 'de',
@@ -57,7 +57,7 @@ describe('localeSync', () => {
     );
 
     expect(localeSync.check(context, true)).toEqual([
-      { locale: 'de', key: 'valueOf', message: 'Not defined in en' },
+      { locale: 'de', key: 'valueOf', message: 'Unknown key, not in en' },
       { locale: 'de', key: 'constructor', message: 'Missing key' },
       { locale: 'de', key: 'toString', message: 'Missing key' },
     ]);

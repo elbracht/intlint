@@ -6,10 +6,10 @@ import type { KeyPathOptions } from './keyPath.ts';
 import createContext from '../mocks/createContext.ts';
 import { keyPath } from './keyPath.ts';
 
-const options: KeyPathOptions = {
-  'components.*': { path: 'components/*/' },
-  'emails.*': { path: 'emails/*Email.tsx', case: 'camel' },
-};
+const options: KeyPathOptions = [
+  { keys: 'components.*', path: 'components/*/' },
+  { keys: 'emails.*', path: 'emails/*Email.tsx', case: 'camel' },
+];
 
 describe('keyPath', () => {
   let rootDir: string;
@@ -72,7 +72,9 @@ describe('keyPath', () => {
     );
 
     expect(
-      keyPath.check(context, { 'components.*': { path: 'components/**/*/' } }),
+      keyPath.check(context, [
+        { keys: 'components.*', path: 'components/**/*/' },
+      ]),
     ).toEqual([]);
   });
 
@@ -84,7 +86,7 @@ describe('keyPath', () => {
     );
 
     expect(
-      keyPath.check(context, { 'components.*': { path: 'component/*/' } }),
+      keyPath.check(context, [{ keys: 'components.*', path: 'component/*/' }]),
     ).toEqual([
       {
         locale: 'en',
@@ -94,22 +96,67 @@ describe('keyPath', () => {
     ]);
   });
 
-  it('should throw if the path does not contain exactly one *', () => {
-    const context = createContext({}, undefined, rootDir);
+  it('should check all patterns of an entry', () => {
+    const context = createContext(
+      { components: { Map: {} }, stories: { Mapp: {} } },
+      undefined,
+      rootDir,
+    );
 
-    expect(() =>
-      keyPath.check(context, { 'emails.*': { path: 'emails/*/*.tsx' } }),
-    ).toThrow('key-path: emails/*/*.tsx must contain exactly one *');
+    expect(
+      keyPath.check(context, [
+        { keys: ['components.*', 'stories.*'], path: 'components/*/' },
+      ]),
+    ).toEqual([
+      {
+        locale: 'en',
+        key: 'stories.Mapp',
+        message: 'No match for components/*/',
+      },
+    ]);
+  });
+
+  it('should skip keys matching ignore', () => {
+    const context = createContext(
+      { components: { Map: {}, shared: {} } },
+      undefined,
+      rootDir,
+    );
+
+    expect(
+      keyPath.check(context, [
+        {
+          keys: 'components.*',
+          path: 'components/*/',
+          ignore: 'components.shared',
+        },
+      ]),
+    ).toEqual([]);
   });
 
   it('should validate the options', () => {
     expect(keyPath.validate?.(options)).toBeUndefined();
-    expect(keyPath.validate?.({ 'a.*': 'src/*/' })).toBe(
-      '"a.*" must be an object with a path',
+    expect(keyPath.validate?.({ 'a.*': { path: 'src/*/' } })).toBe(
+      'options must be an array of entries',
+    );
+    expect(keyPath.validate?.([{ keys: 'a.*' }])).toBe(
+      'entry 0: path must be a string',
+    );
+    expect(keyPath.validate?.([{ keys: 'a.*', path: 'src/*/*.tsx' }])).toBe(
+      'entry 0: path must contain exactly one *',
+    );
+    expect(keyPath.validate?.([{ keys: 'a.*', path: 'src/**/*/' }])).toBe(
+      undefined,
     );
     expect(
-      keyPath.validate?.({ 'a.*': { path: 'src/*/', case: 'upper' } }),
-    ).toBe('"a.*": case must be one of "camel", "pascal", "kebab", "snake"');
+      keyPath.validate?.([{ keys: 'a.*', path: 'src/*/', case: 'upper' }]),
+    ).toBe('entry 0: case must be one of "camel", "pascal", "kebab", "snake"');
+    expect(
+      keyPath.validate?.([{ keys: 'a.*', path: 'src/*/', ignore: 1 }]),
+    ).toBe('entry 0: ignore must be a pattern or an array of patterns');
+    expect(keyPath.validate?.([{ key: 'a.*', path: 'src/*/' }])).toBe(
+      'entry 0 has an unknown option "key"',
+    );
   });
 
   it.each([
@@ -120,9 +167,9 @@ describe('keyPath', () => {
     const context = createContext({ emails }, undefined, rootDir);
 
     expect(
-      keyPath.check(context, {
-        'emails.*': { path: 'emails/*Email.tsx', case: nameCase },
-      }),
+      keyPath.check(context, [
+        { keys: 'emails.*', path: 'emails/*Email.tsx', case: nameCase },
+      ]),
     ).toEqual([]);
   });
 });

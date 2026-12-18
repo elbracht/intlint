@@ -17,10 +17,10 @@ The top levels of a messages file are its architecture: namespaces like `common`
 ## Examples
 
 ```ts title="intlint.config.mts"
-'key-allowed': {
-  '*': ['common', 'app', 'components'],
-  'app.*.metadata.*': ['title', 'description'],
-},
+'key-allowed': [
+  { keys: '*', names: ['common', 'app', 'components'] },
+  { keys: 'app.*.metadata.*', names: ['title', 'description'] },
+],
 ```
 
 ### Incorrect
@@ -54,13 +54,15 @@ app.home.metadata.titel  error  Unknown key, allowed are title, description     
 
 ## Options
 
-An object that maps a [key pattern](/configuration/#key-patterns) to the allowed names.
+An array of entries. A key is checked against every entry it matches.
 
-| Key       | Value      | Description                                    |
-| --------- | ---------- | ---------------------------------------------- |
-| a pattern | `string[]` | Names that keys matching the pattern may have. |
+| Property | Type                 | Required | Description                                                    |
+| -------- | -------------------- | -------- | -------------------------------------------------------------- |
+| `keys`   | `string \| string[]` | yes      | [Patterns](/configuration/#key-patterns) of the keys to check. |
+| `names`  | `string[]`           | yes      | Names that keys matching `keys` may have.                      |
+| `ignore` | `string \| string[]` |          | Patterns of keys to skip.                                      |
 
-Keys that match no pattern are not checked.
+Keys that match no entry are not checked.
 
 ## Related
 

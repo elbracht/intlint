@@ -6,7 +6,7 @@ Zero-dependency linter for ICU message files. It checks the structure of your ke
 messages/de.json
   app.home.title   error  Missing placeholder {name}                    icu-args
   app.home.items   error  Invalid ICU: missing "other" case in {count}  icu-syntax
-  app.home.extra   error  Not defined in en                             locale-sync
+  app.home.extra   error  Unknown key, not in en                        locale-sync
 
 ✖ 3 problems (3 errors)
   1 error potentially fixable with the `--fix` option.

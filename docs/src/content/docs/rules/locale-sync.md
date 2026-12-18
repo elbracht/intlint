@@ -40,7 +40,7 @@ The source locale is the contract with your code. A key missing in another local
 ```txt
 title         error  Should come before "profile" like in en  locale-sync
 profile.name  error  Missing key                              locale-sync
-extra         error  Not defined in en                        locale-sync
+extra         error  Unknown key, not in en                   locale-sync
 ```
 
 Other messages are `Must be a text like in en` and `Must be an object like in en`, when the shape differs.
