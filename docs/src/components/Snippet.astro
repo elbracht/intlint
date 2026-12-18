@@ -1,0 +1,99 @@
+---
+/**
+ * Light example for a `<Card>`: lines of a messages file with a label in front
+ * and highlighted parts. Follows the theme, unlike the always dark `<Window>`.
+ */
+type Row = {
+  /** Small label in front, for example the locale `de`. */
+  label: string;
+  text: string;
+  /** Parts of `text` to highlight. */
+  marks?: string[];
+  /** `incorrect` highlights the marks in red, `correct` in green. */
+  tone?: 'neutral' | 'incorrect' | 'correct';
+};
+
+type Props = {
+  rows: Row[];
+};
+
+const { rows } = Astro.props;
+
+/** Splits `text` into parts, every part in `marks` is flagged to highlight it. */
+const split = (text: string, marks: string[] = []) => {
+  if (marks.length === 0) return [{ text, mark: false }];
+  const pattern = new RegExp(
+    `(${marks.map((mark) => mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
+  );
+  return text
+    .split(pattern)
+    .filter(Boolean)
+    .map((part) => ({ text: part, mark: marks.includes(part) }));
+};
+---
+
+<div class="rows">
+    {
+      rows.map((row) => (
+        <div class:list={['row', row.tone ?? 'neutral']}>
+          <span class="label">{row.label}</span>
+          <code>
+            {split(row.text, row.marks).map((part) =>
+              part.mark ? <mark>{part.text}</mark> : part.text,
+            )}
+          </code>
+        </div>
+      ))
+    }
+</div>
+
+<style>
+  .rows {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  .label {
+    flex-shrink: 0;
+    min-width: 2.25rem;
+    border-radius: 0.25rem;
+    background: var(--sl-color-gray-6);
+    padding: 0.05rem 0.4rem;
+    color: var(--sl-color-gray-2);
+    font-family: var(--__sl-font-mono);
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  code {
+    min-width: 0;
+    color: var(--sl-color-white);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  mark {
+    border-radius: 0.2rem;
+    padding: 0 0.15em;
+    background: var(--sl-color-accent-low);
+    color: inherit;
+  }
+
+  .incorrect mark {
+    background: var(--sl-color-red-low);
+    text-decoration: underline wavy var(--sl-color-red);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.3em;
+  }
+
+  .correct mark {
+    background: var(--sl-color-green-low);
+  }
+</style>

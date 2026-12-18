@@ -1,0 +1,133 @@
+---
+/**
+ * Keys by locales for a `<Card>`: every cell shows whether the text is
+ * translated, empty or missing.
+ */
+type Status = 'ok' | 'empty' | 'missing';
+
+type Props = {
+  locales: string[];
+  /** One entry per key, `cells` in the order of `locales`. */
+  rows: { key: string; cells: Status[] }[];
+};
+
+const { locales, rows } = Astro.props;
+
+const labels: Record<Status, string> = {
+  ok: '✓',
+  empty: 'empty',
+  missing: 'missing',
+};
+---
+
+<div class="matrix">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        {locales.map((locale) => <th scope="col">{locale}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">{row.key}</th>
+            {row.cells.map((status) => (
+              <td>
+                <span class:list={['cell', status]}>{labels[status]}</span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Scrolls instead of overflowing the card if it gets too narrow anyway. */
+  .matrix {
+    overflow-x: auto;
+  }
+
+  .matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--sl-color-gray-6);
+    padding: 0.35rem 0.5rem;
+    text-align: center;
+  }
+
+  tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+
+  thead th {
+    color: var(--sl-color-gray-3);
+    font-family: var(--__sl-font-mono);
+    font-weight: 400;
+    font-size: 0.7rem;
+  }
+
+  tbody th {
+    padding-inline-start: 0;
+    color: var(--sl-color-white);
+    font-family: var(--__sl-font-mono);
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .cell {
+    display: inline-block;
+    min-width: 4.25rem;
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.4rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.7rem;
+  }
+
+  .ok {
+    color: var(--sl-color-green);
+  }
+
+  .empty {
+    background: var(--sl-color-orange-low);
+    color: var(--sl-color-orange-high);
+  }
+
+  /* Narrow cards: tighter cells and only the first three locales. */
+  @media (width < 36rem) {
+    th,
+    td {
+      padding-inline: 0.25rem;
+    }
+
+    .cell {
+      min-width: 0;
+    }
+
+    :is(th, td):nth-child(n + 5) {
+      display: none;
+    }
+  }
+
+  .missing {
+    background: var(--sl-color-red-low);
+    color: var(--sl-color-red-high);
+    text-decoration: underline wavy var(--sl-color-red);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.3em;
+  }
+</style>

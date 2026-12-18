@@ -1,0 +1,32 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+/**
+ * Section of the start page with a bento grid of `<Card>`s. The grid has six
+ * columns on wide screens, cards choose their size with `span` and `rows`.
+ */
+type Props = {
+  /** Small label above the heading. */
+  eyebrow: string;
+  title: string;
+};
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="not-content">
+  <SectionHeader eyebrow={eyebrow} title={title} />
+  <div class="grid"><slot /></div>
+</section>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+/** A line in the window. */
+export type Line =
+  /** A command after a `$` prompt. */
+  | { type: 'command'; text: string }
+  /** Plain text, for example output of a command or unchanged code. */
+  | { type: 'plain'; text: string }
+  /** A removed or broken line, every text in `marks` is underlined. */
+  | { type: 'incorrect'; text: string; marks?: string[] }
+  /** An added or fixed line. */
+  | { type: 'correct'; text: string }
+  /** A problem reported by intlint, optionally for the message `key`. */
+  | { type: 'error'; key?: string; text: string };
+
+type Props = {
+  /** Title of the window, a file name or `Terminal`. */
+  title: string;
+  lines: Line[];
+};
+
+const { title, lines } = Astro.props;
+
+/** Splits `text` into parts, every part in `marks` is flagged to underline it. */
+const split = (text: string, marks: string[] = []) => {
+  if (marks.length === 0) return [{ text, mark: false }];
+  const pattern = new RegExp(
+    `(${marks.map((mark) => mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
+  );
+  return text
+    .split(pattern)
+    .filter(Boolean)
+    .map((part) => ({ text: part, mark: marks.includes(part) }));
+};
+
+const gutters = {
+  command: '$',
+  plain: ' ',
+  incorrect: '−',
+  correct: '+',
+  error: '✖',
+};
+---
+
+<div class="window">
+  <div class="bar">
+    <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="title">{title}</span>
+  </div>
+  <div class="body">
+    {
+      lines.map((line) => (
+        <div class:list={['line', line.type]}>
+          <span class="gutter" aria-hidden="true">
+            {gutters[line.type]}
+          </span>
+          <span>
+            {line.type === 'error' && line.key && (
+              <span class="dim">{`${line.key}  `}</span>
+            )}
+            {line.type === 'incorrect'
+              ? split(line.text, line.marks).map((part) =>
+                  part.mark ? <span class="mark">{part.text}</span> : part.text,
+                )
+              : line.text}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  /* Always dark, like the terminal in the hero. */
+  .window {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: #0d1117;
+    box-shadow: var(--sl-shadow-md);
+    color: #e6edf3;
+    text-align: start;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #ffffff1a;
+  }
+
+  .dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .dots span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #ffffff33;
+  }
+
+  .title {
+    color: #8b949e;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.7rem;
+  }
+
+  .body {
+    flex: 1;
+    padding: 0.75rem 1rem 1rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: 1.25em 1fr;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .gutter {
+    color: #8b949e;
+    user-select: none;
+  }
+
+  .command .gutter {
+    color: #14b8a6;
+  }
+
+  .incorrect {
+    background: #f851491a;
+  }
+
+  .incorrect .gutter,
+  .error .gutter {
+    color: #f85149;
+  }
+
+  .correct {
+    background: #3fb9501a;
+  }
+
+  .correct .gutter {
+    color: #3fb950;
+  }
+
+  .dim {
+    color: #8b949e;
+  }
+
+  .mark {
+    text-decoration: underline wavy #f85149;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.25em;
+  }
+</style>

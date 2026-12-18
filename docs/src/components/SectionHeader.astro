@@ -1,0 +1,32 @@
+---
+/** Small label and heading at the start of a section of the start page. */
+type Props = {
+  /** Small label above the heading. */
+  eyebrow: string;
+  title: string;
+};
+
+const { eyebrow, title } = Astro.props;
+---
+
+<p class="eyebrow">{eyebrow}</p>
+<h2>{title}</h2>
+
+<style>
+  .eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    font-size: var(--sl-text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0 0 1.5rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-size: var(--sl-text-h2);
+    line-height: var(--sl-line-height-headings);
+  }
+</style>

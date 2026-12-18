@@ -1,0 +1,94 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+/**
+ * Section of the start page with text on the left and a visual, for example
+ * `<Window>`s, on the right. Stacked on small screens.
+ */
+type Props = {
+  /** Small label above the heading. */
+  eyebrow: string;
+  title: string;
+};
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="not-content">
+  <div class="text">
+    <SectionHeader eyebrow={eyebrow} title={title} />
+    <div class="body"><slot /></div>
+  </div>
+  <div class="visual"><slot name="visual" /></div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 6rem;
+  }
+
+  @media (min-width: 50rem) {
+    section {
+      grid-template-columns: 2fr 3fr;
+      gap: 3rem;
+    }
+  }
+
+  .body {
+    color: var(--sl-color-gray-2);
+  }
+
+  .body :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .body :global(code) {
+    border-radius: 0.25rem;
+    background-color: var(--sl-color-gray-6);
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+  }
+
+  .body :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Check marks instead of bullets. */
+  .body :global(li) {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .body :global(li)::before {
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 50%;
+    background: var(--sl-color-accent-low)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314a38f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / 65% no-repeat;
+    content: '';
+  }
+
+  .visual {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Soft glow behind the visual, like behind the hero. */
+  .visual::before {
+    position: absolute;
+    inset: -2rem;
+    z-index: -1;
+    background: radial-gradient(var(--intlint-glow), transparent 65%);
+    content: '';
+  }
+</style>
