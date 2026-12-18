@@ -50,7 +50,7 @@ export const keyOrder: Rule<KeyOrderOptions> = {
       if (!isObject(group)) return `${at} must be an object`;
 
       const unknown = findUnknownKey(group, ['keys', 'names', 'type']);
-      if (unknown) return `${at} has an unknown condition "${unknown}"`;
+      if (unknown) return `${at} has an unknown option "${unknown}"`;
 
       const { keys, names, type } = group;
       if (keys !== undefined && !isPatterns(keys)) {
@@ -62,6 +62,11 @@ export const keyOrder: Rule<KeyOrderOptions> = {
       if (type !== undefined && type !== 'text' && type !== 'object') {
         return `${at}: type must be "text" or "object"`;
       }
+    }
+
+    const restGroups = groups.filter((group) => isRestGroup(group));
+    if (restGroups.length > 1) {
+      return 'only one group may be without conditions';
     }
   },
 
@@ -188,17 +193,15 @@ function matchGroup(
   );
 }
 
+/** Checks if a group has no conditions, like `{}`. */
+function isRestGroup(group: Record<string, unknown>): boolean {
+  return Object.values(group).every((value) => value === undefined);
+}
+
 /** Returns the index of the group without conditions, or the end. */
 function getRestIndex(groups: KeyOrderGroup[]): number {
-  const indexes = groups.flatMap((group, index) =>
-    Object.values(group).every((value) => value === undefined) ? [index] : [],
-  );
-
-  if (indexes.length > 1) {
-    throw new Error('key-order: only one group may be without conditions');
-  }
-
-  return indexes[0] ?? groups.length;
+  const index = groups.findIndex((group) => isRestGroup(group));
+  return index === -1 ? groups.length : index;
 }
 
 function joinKey(parentKey: string, name: string): string {

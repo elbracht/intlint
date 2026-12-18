@@ -11,7 +11,7 @@ describe('validateConfig', () => {
           rules: {
             'icu-syntax': true,
             'locale-sync': false,
-            'value-empty': { allow: ['**.imageAlt'] },
+            'value-empty': { ignore: ['**.imageAlt'] },
           },
         },
         'intlint.config.mts',

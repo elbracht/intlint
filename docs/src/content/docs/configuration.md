@@ -27,7 +27,7 @@ export default defineConfig({
   messages: 'src/messages',
   sourceLocale: 'en',
   rules: {
-    'key-allowed': { '*': ['common', 'app'] },
+    'key-allowed': [{ keys: '*', names: ['common', 'app'] }],
     'icu-syntax': true,
   },
 });
@@ -49,9 +49,9 @@ A rule runs if it is listed with a value other than `false`. Rules without optio
 
 ```ts
 rules: {
-  'icu-syntax': true,                    // on
-  'value-empty': { allow: ['**.alt'] },  // on, with options
-  'locale-untranslated': false,          // off
+  'icu-syntax': true,                     // on
+  'value-empty': { ignore: ['**.alt'] },  // on, with options
+  'locale-untranslated': false,           // off
   // not listed → off
 }
 ```

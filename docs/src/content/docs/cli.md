@@ -23,7 +23,7 @@ Problems are grouped by file. Each line shows the key, the severity, the message
 ```txt
 messages/de.json
   app.home.title   error  Missing placeholder {name}  icu-args
-  app.home.extra   error  Not defined in en           locale-sync
+  app.home.extra   error  Unknown key, not in en      locale-sync
 
 ✖ 2 problems (2 errors)
   1 error potentially fixable with the `--fix` option.

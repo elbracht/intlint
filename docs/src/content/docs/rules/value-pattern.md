@@ -54,6 +54,7 @@ An array of entries. A text is checked against every entry its key matches.
 | --------- | -------------------- | -------- | -------------------------------------------------------------- |
 | `keys`    | `string \| string[]` | yes      | [Patterns](/configuration/#key-patterns) of the keys to check. |
 | `pattern` | `RegExp`             | yes      | Regular expression the texts must match.                       |
+| `ignore`  | `string \| string[]` |          | Patterns of keys to skip.                                      |
 
 Empty texts are skipped. [`value-empty`](/rules/value-empty/) and [`locale-untranslated`](/rules/locale-untranslated/) report them.
 

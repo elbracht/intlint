@@ -34,7 +34,7 @@ export const localeSync: Rule<true> = {
 
         for (const name of Object.keys(targetMessages)) {
           if (!Object.hasOwn(sourceMessages, name)) {
-            report(name, `Not defined in ${source.locale}`);
+            report(name, `Unknown key, not in ${source.locale}`);
           }
         }
 

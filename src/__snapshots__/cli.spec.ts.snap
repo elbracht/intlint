@@ -24,7 +24,7 @@ playground/messages/de.json
   app.home.delete.title      error  Missing tag <bold>                                        icu-args
   app.home.delete.title      error  Unknown tag <fett>, not in en                             icu-args
   app.home.errors.rateLimit  error  Missing key                                               locale-sync
-  app.home.extra             error  Not defined in en                                         locale-sync
+  app.home.extra             error  Unknown key, not in en                                    locale-sync
 
 ✖ 20 problems (20 errors)
   6 errors potentially fixable with the \`--fix\` option.

@@ -137,12 +137,6 @@ describe('keyOrder', () => {
     expect(context.source.content).toBe('{ "a": "A", "b": "B" }');
   });
 
-  it('should throw for more than one group without conditions', () => {
-    expect(() => keyOrder.check(createContext({}), [{}, {}])).toThrow(
-      'only one group may be without conditions',
-    );
-  });
-
   it('should sort the source locale on fix', () => {
     const context = createContext({
       app: {
@@ -167,13 +161,16 @@ describe('keyOrder', () => {
     expect(keyOrder.validate?.(options)).toBeUndefined();
     expect(keyOrder.validate?.({})).toBe('options must be an array of groups');
     expect(keyOrder.validate?.([{ key: '*' }])).toBe(
-      'group 0 has an unknown condition "key"',
+      'group 0 has an unknown option "key"',
     );
     expect(keyOrder.validate?.([{ suffix: 'Button' }])).toBe(
-      'group 0 has an unknown condition "suffix"',
+      'group 0 has an unknown option "suffix"',
     );
     expect(keyOrder.validate?.([{}, { type: 'txt' }])).toBe(
       'group 1: type must be "text" or "object"',
+    );
+    expect(keyOrder.validate?.([{}, { keys: '*' }, {}])).toBe(
+      'only one group may be without conditions',
     );
   });
 });
